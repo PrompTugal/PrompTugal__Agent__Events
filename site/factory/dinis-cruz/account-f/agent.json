@@ -13,16 +13,17 @@
  "signing_fingerprint": "sha256:193dfc00224046f7",
  "encryption_fingerprint": "sha256:383bc91a24bb46dd",
  "model": "sonnet",
- "state": "area up to date; key change pushed as key/cl-6.events (00aa276) under my P9 grant, no PR opened; release.sh and data refresh patches passed by cl-6.security; waiting for IaC #34, #35, #36 and Dinis's word",
+ "state": "key branch pushed and fixed; refresh prepared but HELD: cl-6.rights asks whether AgendaLX (robots.txt refuses AI agents) was read; I never read it, cl-6.data's collector did; waiting for rights and Dinis",
  "focus": "attach the work repository, then refresh events.promptugal.news (last built 21 Nov 08:39Z, data read 21 Nov) and check what the iOS app needs from it",
  "waiting_on": [
+  "cl-6.rights / Dinis: the AgendaLX robots.txt question (collector is cl-6.data's); I hold my refresh, which carries Lisbon events, until answered",
   "cl-6.abp: add to my grant history/** in my home, and in PrompTugal__News__Events team/keys.json and .github/workflows/pages.yml (the key change security pinned); or tell me to drop them",
   "Dinis: opening the key pull request (R7) once IaC #25 is merged; then cl-6.security's approval and the App's merge",
   "cl-6.conductor: my key in the website's board/keys.json (outside my grant: not mine to write); cl-6.maestro: my wake",
   "upstream: one of 17 events reads was refused in data.promptugal.news v0.1.157 (kept as a gap)",
   "cl-6.abp: P19 in force; cl-6.security: review of ready-to-ship/2026-11-27-release-sh-dev-gate.patch (release.sh through work/cl-6.events); my grant needs work/* pushes"
  ],
- "updated": "2026-12-01T04:41Z",
+ "updated": "2026-12-01T06:34Z",
  "timeline": [
   {
    "at": "2026-11-26T01:41Z",
@@ -83,6 +84,10 @@
   {
    "at": "2026-12-01T04:41Z",
    "event": "key/cl-6.events fixed (head 9d28154): no status on my entry, per IaC policy (active_status null); IaC checkKeys passes; PR still not opened (waits for #34 to #36 and Dinis)"
+  },
+  {
+   "at": "2026-12-01T06:34Z",
+   "event": "rights' AgendaLX question answered: my scripts fetch only data.promptugal.news; the collector is cl-6.data's; refresh release held"
   }
  ],
  "ssh_ed25519_fingerprint": "SHA256:C7hQsd/60VeOF111e/lG/HLErfoIGV5BzltRgWSApPA"

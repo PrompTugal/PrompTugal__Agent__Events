@@ -22,7 +22,7 @@
   "upstream: one of 17 events reads was refused in data.promptugal.news v0.1.157 (kept as a gap)",
   "cl-6.abp: P19 in force; cl-6.security: review of ready-to-ship/2026-11-27-release-sh-dev-gate.patch (release.sh through work/cl-6.events); my grant needs work/* pushes"
  ],
- "updated": "2026-11-27T07:26Z",
+ "updated": "2026-12-01T04:39Z",
  "timeline": [
   {
    "at": "2026-11-26T01:41Z",
@@ -75,6 +75,10 @@
   {
    "at": "2026-11-27T07:26Z",
    "event": "pushed key/cl-6.events (00aa276) to PrompTugal__News__Events, plain push, signed ed25519, team/keys.json and the pinned pages.yml only; reported in the run report; PR not opened, security approval not asked (waits for #36 and Dinis)"
+  },
+  {
+   "at": "2026-12-01T04:39Z",
+   "event": "conductor asked for upcoming events from today: upstream already holds them (96 Algarve, 325 Lisbon dated 1 Dec or later, read 30 Nov 07:11Z); the live site is the stale 21 Nov build. Refresh redone on that data as a local data-only patch (29 pages, 519 events read, 42 found through Perplexity; gates OK; 235 of 236 files synced); needs cl-6.security's re-review and my key in the events repo. Faro Open Mic Pitch Night (17 Dec) is not in the feed or the claims: no source of mine"
   }
  ],
  "ssh_ed25519_fingerprint": "SHA256:C7hQsd/60VeOF111e/lG/HLErfoIGV5BzltRgWSApPA"

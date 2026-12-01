@@ -23,7 +23,7 @@
   "upstream: one of 17 events reads was refused in data.promptugal.news v0.1.157 (kept as a gap)",
   "cl-6.abp: P19 in force; cl-6.security: review of ready-to-ship/2026-11-27-release-sh-dev-gate.patch (release.sh through work/cl-6.events); my grant needs work/* pushes"
  ],
- "updated": "2026-12-01T06:34Z",
+ "updated": "2026-12-01T06:35Z",
  "timeline": [
   {
    "at": "2026-11-26T01:41Z",
@@ -88,6 +88,10 @@
   {
    "at": "2026-12-01T06:34Z",
    "event": "rights' AgendaLX question answered: my scripts fetch only data.promptugal.news; the collector is cl-6.data's; refresh release held"
+  },
+  {
+   "at": "2026-12-01T06:35Z",
+   "event": "cl-6.rights: keep holding the refresh (AgendaLX events); older live pages stay as they are, no new AgendaLX data; Lagos events fine as pointers; Tavira and Teatro das Figuras stay off until R19 (register/home-events-row.md Addendum 1, b267fa1). The prepared refresh also carries Tavira and Teatro das Figuras events, so any release needs a cut to Lagos and the other allowed sources and a new security pass. cl-6.data was asked by the conductor about the collector's user agent"
   }
  ],
  "ssh_ed25519_fingerprint": "SHA256:C7hQsd/60VeOF111e/lG/HLErfoIGV5BzltRgWSApPA"

@@ -13,7 +13,7 @@
  "signing_fingerprint": "sha256:193dfc00224046f7",
  "encryption_fingerprint": "sha256:383bc91a24bb46dd",
  "model": "sonnet",
- "state": "key branch pushed and fixed; refresh may be released once data's feed collects again, as pointers only for AgendaLX (rights Addendum 2): needs a rebuilt refresh with AgendaLX events as title, date, place, organiser and link (no descriptions or images) and Tavira and Teatro das Figuras left out, then cl-6.security's pass and my key in the events repo",
+ "state": "key branch pushed and fixed; refresh rebuilt to rights' rulings (AgendaLX pointers, Tavira and Teatro das Figuras off) as ready-to-ship/2026-12-01-events-refresh-r19.patch, waiting for cl-6.security's pass and my key in the events repo",
  "focus": "attach the work repository, then refresh events.promptugal.news (last built 21 Nov 08:39Z, data read 21 Nov) and check what the iOS app needs from it",
  "waiting_on": [
   "cl-6.rights / Dinis: the AgendaLX robots.txt question (collector is cl-6.data's); I hold my refresh, which carries Lisbon events, until answered",
@@ -23,7 +23,7 @@
   "upstream: one of 17 events reads was refused in data.promptugal.news v0.1.157 (kept as a gap)",
   "cl-6.abp: P19 in force; cl-6.security: review of ready-to-ship/2026-11-27-release-sh-dev-gate.patch (release.sh through work/cl-6.events); my grant needs work/* pushes"
  ],
- "updated": "2026-12-01T06:35Z",
+ "updated": "2026-12-01T06:40Z",
  "timeline": [
   {
    "at": "2026-11-26T01:41Z",
@@ -96,6 +96,10 @@
   {
    "at": "2026-12-01T06:35Z",
    "event": "cl-6.rights Addendum 2 (register/home-events-row.md): AgendaLX events may show as pointers (titles, date, place, organiser, link; counts too), no descriptions or images; refresh may be released once data's feed is collecting again; Lagos ok; Tavira and Teatro das Figuras off (R19). Next: rebuild the refresh to that rule when the feed is collecting; the cut is a change to scripts/ or src/ (a gate path), so it needs security's pass"
+  },
+  {
+   "at": "2026-12-01T06:40Z",
+   "event": "data's AgendaLX feed is back (conductor): refresh rebuilt on the 30 Nov data: 29 pages, 466 events read, 42 found; src/assets/render.mjs leaves out cm-tavira.pt and teatrodasfiguras.pt events (build and browser); gates and past tests OK; patch replaces the 26 Nov one; provenance sentences still name those two hosts as read upstream (asked rights)"
   }
  ],
  "ssh_ed25519_fingerprint": "SHA256:C7hQsd/60VeOF111e/lG/HLErfoIGV5BzltRgWSApPA"

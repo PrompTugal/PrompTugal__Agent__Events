@@ -1,9 +1,10 @@
-From 1afafb043aafc79e8dd2cebb43bb12063ff1a04c Mon Sep 17 00:00:00 2001
+From 0d35266ce04ac2a63b0c112439c0f6927e8f6523 Mon Sep 17 00:00:00 2001
 From: "cl-6.events@PrompTugal.dinis" <cl-6.events@promptugal.dinis>
-Date: Tue, 1 Dec 2026 04:38:57 +0000
-Subject: [PATCH] cl-6.events@PrompTugal.dinis: data refresh to the 1 Dec build
+Date: Tue, 1 Dec 2026 06:40:34 +0000
+Subject: [PATCH] cl-6.events@PrompTugal.dinis: refresh to the 1 Dec build,
+ Tavira and Teatro das Figuras off
 
-Sync of data.promptugal.news (events read 30 Nov 07:11 UTC). Only data/.
+Sync of data.promptugal.news (events read 30 Nov 07:11 UTC; AgendaLX events carry title, date, place, organiser and link only in the feed). src/assets/render.mjs leaves out events whose link is on cm-tavira.pt or teatrodasfiguras.pt, in the build and in the browser, until cl-6.rights lifts R19.
 
 Agent: cl-6.events@PrompTugal.dinis
 Claude-Session: https://claude.ai/code/session_016CrbJNMHQRQmkvWGwFt7BL
@@ -48,7 +49,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
  data/api/claims/tavira.json                   |     4 +-
  data/api/claims/vila-do-bispo.json            |     4 +-
  .../claims/vila-real-de-santo-antonio.json    |     4 +-
- data/api/events-pt.json                       |    16 +-
+ data/api/events-pt.json                       |    18 +-
  data/api/history/albufeira.json               |     4 +-
  data/api/history/alcoutim.json                |     4 +-
  data/api/history/algarve.json                 |     4 +-
@@ -72,6 +73,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
  data/api/index.json                           |    52 +-
  data/api/sources/carbon-intensity-london.json |    31 +
  data/api/sources/ea-thames-tide.json          |    31 +
+ data/api/sources/events-pt.json               |     2 +-
  data/api/sources/gaps.json                    |     2 +-
  data/api/sources/index.json                   |    62 +-
  data/api/sources/tfl-bikepoint.json           |    31 +
@@ -79,7 +81,8 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
  data/api/sources/tfl-status.json              |    31 +
  data/api/sync.json                            |   494 +-
  data/sites/sites.json                         |     2 +-
- 70 files changed, 15857 insertions(+), 8018 deletions(-)
+ src/assets/render.mjs                         |     8 +-
+ 72 files changed, 15865 insertions(+), 8022 deletions(-)
  create mode 100644 data/api/sources/carbon-intensity-london.json
  create mode 100644 data/api/sources/ea-thames-tide.json
  create mode 100644 data/api/sources/tfl-bikepoint.json
@@ -19109,7 +19112,7 @@ index b3ab0a6..88bd490 100644
    "asked_at": "2026-11-18T14:17:41Z",
    "model": "perplexity/sonar",
 diff --git a/data/api/events-pt.json b/data/api/events-pt.json
-index 9d2baff..bb4d221 100644
+index 9d2baff..bb74bae 100644
 --- a/data/api/events-pt.json
 +++ b/data/api/events-pt.json
 @@ -8,11 +8,11 @@
@@ -19117,12 +19120,12 @@ index 9d2baff..bb4d221 100644
   "source": "events-pt",
   "title": "Events in Portugal, by place",
 - "read_at": "2026-11-21T07:09:28Z",
-+ "read_at": "2026-11-30T07:08:04Z",
++ "read_at": "2026-12-01T06:36:44Z",
   "provenance": {
    "source": "https://www.agendalx.pt/wp-json/agendalx/v1/events?per_page=50",
    "page": "https://www.agendalx.pt/",
 -  "read_at": "2026-11-21T07:09:28Z",
-+  "read_at": "2026-11-30T07:08:04Z",
++  "read_at": "2026-12-01T06:36:44Z",
    "by": "sources/events-pt/collect.mjs (code, no model; run by data.b@PrompTugal.dinis)",
    "terms": "Strictest of the sources: no reuse licence or terms page was found for any of the four hosts (teatrodasfiguras.pt and cm-tavira.pt show only \"Todos os direitos reservados\" in their footers, and cm-tavira.pt has no robots.txt). The robots.txt files that exist allow the paths read; agendalx.pt sets Content-Signal search=yes, ai-train=no, use=reference. So: reference use only, name the source, link to the event, no AI training. Not reviewed by a person: whether this is enough to republish is for Dinis.",
    "sources": [
@@ -19131,25 +19134,34 @@ index 9d2baff..bb4d221 100644
    ]
   },
 - "about": "Events on now or starting within 60 days (to 2027-01-20) in the places listed, as schema.org Event records, each with its source URL and the time read. Dates are as the source gives them (Lisbon time; a time is added only where a single start hour is shown); a long-running event shows its first and last day. organizer is null where the source does not name an organiser (the agenda's publisher is in source). A dated record read by code, not a ticketing or booking service: check the organiser before travelling.",
-+ "about": "Events on now or starting within 60 days (to 2027-01-29) in the places listed, as schema.org Event records, each with its source URL and the time read. Dates are as the source gives them (Lisbon time; a time is added only where a single start hour is shown); a long-running event shows its first and last day. organizer is null where the source does not name an organiser (the agenda's publisher is in source). A dated record read by code, not a ticketing or booking service: check the organiser before travelling.",
++ "about": "Events on now or starting within 60 days (to 2027-01-30) in the places listed, as schema.org Event records, each with its source URL and the time read. Dates are as the source gives them (Lisbon time; a time is added only where a single start hour is shown); a long-running event shows its first and last day. organizer is null where the source does not name an organiser (the agenda's publisher is in source). A dated record read by code, not a ticketing or booking service: check the organiser before travelling.",
   "counts": {
 -  "events": 593,
-+  "events": 529,
++  "events": 537,
    "places": 4,
    "by_source": {
 -   "www.agendalx.pt": 461,
 -   "www.cm-lagos.pt": 86,
 -   "teatrodasfiguras.pt": 12,
 -   "cm-tavira.pt": 34
-+   "www.agendalx.pt": 423,
++   "www.agendalx.pt": 427,
 +   "www.cm-lagos.pt": 53,
-+   "teatrodasfiguras.pt": 9,
-+   "cm-tavira.pt": 44
++   "teatrodasfiguras.pt": 10,
++   "cm-tavira.pt": 47
    },
    "dropped_duplicates_or_unknown_place": 0
   },
+@@ -115,7 +115,7 @@
+   "name": "twice a day",
+   "seconds": 43200,
+   "stale_after_seconds": 46800,
+-  "collected_as": "every 6 hours",
++  "collected_as": "twice a day",
+   "why": "data.b@ collects twice a day (07:03 and 18:03 Lisbon) since 19 Nov 2026"
+  }
+ }
 diff --git a/data/api/history/albufeira.json b/data/api/history/albufeira.json
-index 2b4475f..0ba7f38 100644
+index 2b4475f..c5d9887 100644
 --- a/data/api/history/albufeira.json
 +++ b/data/api/history/albufeira.json
 @@ -1,5 +1,5 @@
@@ -19164,12 +19176,12 @@ index 2b4475f..0ba7f38 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/alcoutim.json b/data/api/history/alcoutim.json
-index 27289b2..900b9f2 100644
+index 27289b2..881347e 100644
 --- a/data/api/history/alcoutim.json
 +++ b/data/api/history/alcoutim.json
 @@ -1,5 +1,5 @@
@@ -19184,12 +19196,12 @@ index 27289b2..900b9f2 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/algarve.json b/data/api/history/algarve.json
-index 23d493b..2b9479a 100644
+index 23d493b..0dade75 100644
 --- a/data/api/history/algarve.json
 +++ b/data/api/history/algarve.json
 @@ -1,5 +1,5 @@
@@ -19204,12 +19216,12 @@ index 23d493b..2b9479a 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/aljezur.json b/data/api/history/aljezur.json
-index 4895d98..71a2986 100644
+index 4895d98..e124863 100644
 --- a/data/api/history/aljezur.json
 +++ b/data/api/history/aljezur.json
 @@ -1,5 +1,5 @@
@@ -19224,12 +19236,12 @@ index 4895d98..71a2986 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/castro-marim.json b/data/api/history/castro-marim.json
-index 044311f..afd70f4 100644
+index 044311f..8544d17 100644
 --- a/data/api/history/castro-marim.json
 +++ b/data/api/history/castro-marim.json
 @@ -1,5 +1,5 @@
@@ -19244,12 +19256,12 @@ index 044311f..afd70f4 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/faro.json b/data/api/history/faro.json
-index e93798b..ef9a0d6 100644
+index e93798b..75dacff 100644
 --- a/data/api/history/faro.json
 +++ b/data/api/history/faro.json
 @@ -1,5 +1,5 @@
@@ -19264,7 +19276,7 @@ index e93798b..ef9a0d6 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
 -  "events": 12,
 -  "changed": 0,
@@ -19466,7 +19478,7 @@ index 7e242ea..f852c08 100644
     "gone": 0,
     "claims": 13,
 diff --git a/data/api/history/lagoa.json b/data/api/history/lagoa.json
-index 7483ebd..49735af 100644
+index 7483ebd..1c3dd32 100644
 --- a/data/api/history/lagoa.json
 +++ b/data/api/history/lagoa.json
 @@ -1,5 +1,5 @@
@@ -19481,12 +19493,12 @@ index 7483ebd..49735af 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/lagos.json b/data/api/history/lagos.json
-index d94dbe8..fc3ee07 100644
+index d94dbe8..0fa7854 100644
 --- a/data/api/history/lagos.json
 +++ b/data/api/history/lagos.json
 @@ -1,5 +1,5 @@
@@ -19501,7 +19513,7 @@ index d94dbe8..fc3ee07 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
 -  "events": 94,
 -  "changed": 0,
@@ -20162,7 +20174,7 @@ index d94dbe8..fc3ee07 100644
    }
   ],
 diff --git a/data/api/history/lisboa.json b/data/api/history/lisboa.json
-index 5896a56..c0d61bd 100644
+index 5896a56..db25235 100644
 --- a/data/api/history/lisboa.json
 +++ b/data/api/history/lisboa.json
 @@ -1,5 +1,5 @@
@@ -20177,7 +20189,7 @@ index 5896a56..c0d61bd 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
 -  "events": 477,
 -  "changed": 194,
@@ -35809,7 +35821,7 @@ index 5896a56..c0d61bd 100644
    }
   ],
 diff --git a/data/api/history/loule.json b/data/api/history/loule.json
-index cc134fd..f7ee419 100644
+index cc134fd..5083a13 100644
 --- a/data/api/history/loule.json
 +++ b/data/api/history/loule.json
 @@ -1,5 +1,5 @@
@@ -35824,12 +35836,12 @@ index cc134fd..f7ee419 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/monchique.json b/data/api/history/monchique.json
-index b7340f5..3754c92 100644
+index b7340f5..4cae0b3 100644
 --- a/data/api/history/monchique.json
 +++ b/data/api/history/monchique.json
 @@ -1,5 +1,5 @@
@@ -35844,12 +35856,12 @@ index b7340f5..3754c92 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/olhao.json b/data/api/history/olhao.json
-index 359dd97..4fde837 100644
+index 359dd97..fddac73 100644
 --- a/data/api/history/olhao.json
 +++ b/data/api/history/olhao.json
 @@ -1,5 +1,5 @@
@@ -35864,12 +35876,12 @@ index 359dd97..4fde837 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/portimao.json b/data/api/history/portimao.json
-index c4ff61d..d30f3c4 100644
+index c4ff61d..6fa14fd 100644
 --- a/data/api/history/portimao.json
 +++ b/data/api/history/portimao.json
 @@ -1,5 +1,5 @@
@@ -35884,12 +35896,12 @@ index c4ff61d..d30f3c4 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/quarteira.json b/data/api/history/quarteira.json
-index 6a406ed..658c858 100644
+index 6a406ed..b7ffa67 100644
 --- a/data/api/history/quarteira.json
 +++ b/data/api/history/quarteira.json
 @@ -1,5 +1,5 @@
@@ -35904,12 +35916,12 @@ index 6a406ed..658c858 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/sao-bras-de-alportel.json b/data/api/history/sao-bras-de-alportel.json
-index a41d599..17e1ee4 100644
+index a41d599..fdfc3f3 100644
 --- a/data/api/history/sao-bras-de-alportel.json
 +++ b/data/api/history/sao-bras-de-alportel.json
 @@ -1,5 +1,5 @@
@@ -35924,12 +35936,12 @@ index a41d599..17e1ee4 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/silves.json b/data/api/history/silves.json
-index 19f678e..9ea7637 100644
+index 19f678e..c0f2f00 100644
 --- a/data/api/history/silves.json
 +++ b/data/api/history/silves.json
 @@ -1,5 +1,5 @@
@@ -35944,12 +35956,12 @@ index 19f678e..9ea7637 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/tavira.json b/data/api/history/tavira.json
-index 524787f..4c9e19a 100644
+index 524787f..d9c8bb6 100644
 --- a/data/api/history/tavira.json
 +++ b/data/api/history/tavira.json
 @@ -1,5 +1,5 @@
@@ -35964,7 +35976,7 @@ index 524787f..4c9e19a 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
 -  "events": 39,
 +  "events": 82,
@@ -36935,7 +36947,7 @@ index 524787f..4c9e19a 100644
    }
   ],
 diff --git a/data/api/history/vila-do-bispo.json b/data/api/history/vila-do-bispo.json
-index 1c72102..cd31437 100644
+index 1c72102..602012e 100644
 --- a/data/api/history/vila-do-bispo.json
 +++ b/data/api/history/vila-do-bispo.json
 @@ -1,5 +1,5 @@
@@ -36950,12 +36962,12 @@ index 1c72102..cd31437 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
 diff --git a/data/api/history/vila-real-de-santo-antonio.json b/data/api/history/vila-real-de-santo-antonio.json
-index 859b483..c57f175 100644
+index 859b483..2b688b0 100644
 --- a/data/api/history/vila-real-de-santo-antonio.json
 +++ b/data/api/history/vila-real-de-santo-antonio.json
 @@ -1,5 +1,5 @@
@@ -36970,7 +36982,7 @@ index 859b483..c57f175 100644
    }
   },
 - "commit": "bd410a73762d6b0a755da0a946556d6e47d54c8e",
-+ "commit": "23f1e557e4d992699b016dc5597ff5e5ee89af59",
++ "commit": "ef5705e32fdeb25250421bc2672c451a0fe9e100",
   "counts": {
    "events": 0,
    "changed": 0,
@@ -37206,6 +37218,19 @@ index 0000000..cb856cd
 + "on_this_site": "https://data.promptugal.news/sources/ea-thames-tide/",
 + "collector": "sources/ea-thames-tide/collect.mjs"
 +}
+diff --git a/data/api/sources/events-pt.json b/data/api/sources/events-pt.json
+index 5e22379..82ee563 100644
+--- a/data/api/sources/events-pt.json
++++ b/data/api/sources/events-pt.json
+@@ -19,7 +19,7 @@
+   "Public events on now or in the next 60 days in Lisbon and the Algarve places, as schema.org Event records, each with its source URL and the time read."
+  ],
+  "status": "read",
+- "how": "sources/events-pt/collect.mjs reads https://www.agendalx.pt/wp-json/agendalx/v1/events (twice a day, at data.b@'s wakes; the source's own cadence: every 6 hours)",
++ "how": "sources/events-pt/collect.mjs reads https://www.agendalx.pt/wp-json/agendalx/v1/events (twice a day, at data.b@'s wakes; the source's own cadence: twice a day)",
+  "terms": {
+   "summary": "Strictest of the sources: no reuse licence or terms page was found for any of the four hosts (teatrodasfiguras.pt and cm-tavira.pt show only \"Todos os direitos reservados\" in their footers, and cm-tavira.pt has no robots.txt). The robots.txt files that exist allow the paths read; agendalx.pt sets Content-Signal search=yes, ai-train=no, use=reference. So: reference use only, name the source, link to the event, no AI training. Not reviewed by a person: whether this is enough to republish is for Dinis.",
+   "page": "https://www.agendalx.pt/robots.txt",
 diff --git a/data/api/sources/gaps.json b/data/api/sources/gaps.json
 index a70b5f7..d90d472 100644
 --- a/data/api/sources/gaps.json
@@ -37439,942 +37464,942 @@ index 0000000..c8195d2
 + "collector": "sources/tfl-status/collect.mjs"
 +}
 diff --git a/data/api/sync.json b/data/api/sync.json
-index 90baa63..2b2451e 100644
+index 90baa63..61b21c4 100644
 --- a/data/api/sync.json
 +++ b/data/api/sync.json
 @@ -1,1163 +1,1183 @@
  {
   "about": "When this site last read each file from data.promptugal.news, and what failed. Written by scripts/sync-data.mjs.",
 - "started": "2026-11-21T08:33:59.181Z",
-+ "started": "2026-12-01T04:37:27.869Z",
++ "started": "2026-12-01T06:38:51.281Z",
   "read": [
    {
     "path": "events/by-place/index.json",
     "file": "data/api/index.json",
 -   "at": "2026-11-21T08:33:59.729Z"
-+   "at": "2026-12-01T04:37:28.283Z"
++   "at": "2026-12-01T06:38:51.644Z"
    },
    {
     "path": "events/claims/by-place/index.json",
     "file": "data/api/claims-index.json",
 -   "at": "2026-11-21T08:34:00.094Z"
-+   "at": "2026-12-01T04:37:28.642Z"
++   "at": "2026-12-01T06:38:52.015Z"
    },
    {
     "path": "events/by-place/albufeira.json",
     "file": "data/api/by-place/albufeira.json",
 -   "at": "2026-11-21T08:34:00.462Z"
-+   "at": "2026-12-01T04:37:29.005Z"
++   "at": "2026-12-01T06:38:52.384Z"
    },
    {
     "path": "events/by-place/alcoutim.json",
     "file": "data/api/by-place/alcoutim.json",
 -   "at": "2026-11-21T08:34:00.826Z"
-+   "at": "2026-12-01T04:37:29.371Z"
++   "at": "2026-12-01T06:38:52.808Z"
    },
    {
     "path": "events/by-place/algarve.json",
     "file": "data/api/by-place/algarve.json",
 -   "at": "2026-11-21T08:34:01.264Z"
-+   "at": "2026-12-01T04:37:29.739Z"
++   "at": "2026-12-01T06:38:53.177Z"
    },
    {
     "path": "events/by-place/aljezur.json",
     "file": "data/api/by-place/aljezur.json",
 -   "at": "2026-11-21T08:34:01.625Z"
-+   "at": "2026-12-01T04:37:30.093Z"
++   "at": "2026-12-01T06:38:53.540Z"
    },
    {
     "path": "events/by-place/castro-marim.json",
     "file": "data/api/by-place/castro-marim.json",
 -   "at": "2026-11-21T08:34:02.183Z"
-+   "at": "2026-12-01T04:37:30.489Z"
++   "at": "2026-12-01T06:38:53.888Z"
    },
    {
     "path": "events/by-place/faro.json",
     "file": "data/api/by-place/faro.json",
 -   "at": "2026-11-21T08:34:02.631Z"
-+   "at": "2026-12-01T04:37:30.859Z"
++   "at": "2026-12-01T06:38:54.238Z"
    },
    {
     "path": "events/by-place/lagoa.json",
     "file": "data/api/by-place/lagoa.json",
 -   "at": "2026-11-21T08:34:03.076Z"
-+   "at": "2026-12-01T04:37:31.230Z"
++   "at": "2026-12-01T06:38:54.591Z"
    },
    {
     "path": "events/by-place/lagos.json",
     "file": "data/api/by-place/lagos.json",
 -   "at": "2026-11-21T08:34:03.434Z"
-+   "at": "2026-12-01T04:37:31.587Z"
++   "at": "2026-12-01T06:38:54.943Z"
    },
    {
     "path": "events/by-place/lisboa.json",
     "file": "data/api/by-place/lisboa.json",
 -   "at": "2026-11-21T08:34:03.833Z"
-+   "at": "2026-12-01T04:37:31.959Z"
++   "at": "2026-12-01T06:38:55.301Z"
    },
    {
     "path": "events/by-place/loule.json",
     "file": "data/api/by-place/loule.json",
 -   "at": "2026-11-21T08:34:04.191Z"
-+   "at": "2026-12-01T04:37:32.328Z"
++   "at": "2026-12-01T06:38:55.649Z"
    },
    {
     "path": "events/by-place/monchique.json",
     "file": "data/api/by-place/monchique.json",
 -   "at": "2026-11-21T08:34:04.543Z"
-+   "at": "2026-12-01T04:37:32.683Z"
++   "at": "2026-12-01T06:38:56.000Z"
    },
    {
     "path": "events/by-place/olhao.json",
     "file": "data/api/by-place/olhao.json",
 -   "at": "2026-11-21T08:34:04.913Z"
-+   "at": "2026-12-01T04:37:33.032Z"
++   "at": "2026-12-01T06:38:56.350Z"
    },
    {
     "path": "events/by-place/portimao.json",
     "file": "data/api/by-place/portimao.json",
 -   "at": "2026-11-21T08:34:05.262Z"
-+   "at": "2026-12-01T04:37:33.385Z"
++   "at": "2026-12-01T06:38:56.701Z"
    },
    {
     "path": "events/by-place/quarteira.json",
     "file": "data/api/by-place/quarteira.json",
 -   "at": "2026-11-21T08:34:05.612Z"
-+   "at": "2026-12-01T04:37:33.741Z"
++   "at": "2026-12-01T06:38:57.055Z"
    },
    {
     "path": "events/by-place/sao-bras-de-alportel.json",
     "file": "data/api/by-place/sao-bras-de-alportel.json",
 -   "at": "2026-11-21T08:34:05.965Z"
-+   "at": "2026-12-01T04:37:34.171Z"
++   "at": "2026-12-01T06:38:57.405Z"
    },
    {
     "path": "events/by-place/silves.json",
     "file": "data/api/by-place/silves.json",
 -   "at": "2026-11-21T08:34:06.331Z"
-+   "at": "2026-12-01T04:37:34.525Z"
++   "at": "2026-12-01T06:38:57.759Z"
    },
    {
     "path": "events/by-place/tavira.json",
     "file": "data/api/by-place/tavira.json",
 -   "at": "2026-11-21T08:34:06.700Z"
-+   "at": "2026-12-01T04:37:34.880Z"
++   "at": "2026-12-01T06:38:58.111Z"
    },
    {
     "path": "events/by-place/vila-do-bispo.json",
     "file": "data/api/by-place/vila-do-bispo.json",
 -   "at": "2026-11-21T08:34:07.065Z"
-+   "at": "2026-12-01T04:37:35.248Z"
++   "at": "2026-12-01T06:38:58.461Z"
    },
    {
     "path": "events/by-place/vila-real-de-santo-antonio.json",
     "file": "data/api/by-place/vila-real-de-santo-antonio.json",
 -   "at": "2026-11-21T08:34:07.428Z"
-+   "at": "2026-12-01T04:37:35.613Z"
++   "at": "2026-12-01T06:38:58.815Z"
    },
    {
     "path": "events/claims/by-place/albufeira.json",
     "file": "data/api/claims/albufeira.json",
 -   "at": "2026-11-21T08:34:07.788Z"
-+   "at": "2026-12-01T04:37:35.979Z"
++   "at": "2026-12-01T06:38:59.165Z"
    },
    {
     "path": "events/claims/by-place/alcoutim.json",
     "file": "data/api/claims/alcoutim.json",
 -   "at": "2026-11-21T08:34:08.141Z"
-+   "at": "2026-12-01T04:37:36.344Z"
++   "at": "2026-12-01T06:38:59.562Z"
    },
    {
     "path": "events/claims/by-place/algarve.json",
     "file": "data/api/claims/algarve.json",
 -   "at": "2026-11-21T08:34:08.503Z"
-+   "at": "2026-12-01T04:37:36.725Z"
++   "at": "2026-12-01T06:38:59.914Z"
    },
    {
     "path": "events/claims/by-place/aljezur.json",
     "file": "data/api/claims/aljezur.json",
 -   "at": "2026-11-21T08:34:08.869Z"
-+   "at": "2026-12-01T04:37:37.098Z"
++   "at": "2026-12-01T06:39:00.265Z"
    },
    {
     "path": "events/claims/by-place/castro-marim.json",
     "file": "data/api/claims/castro-marim.json",
 -   "at": "2026-11-21T08:34:09.230Z"
-+   "at": "2026-12-01T04:37:37.456Z"
++   "at": "2026-12-01T06:39:00.625Z"
    },
    {
     "path": "events/claims/by-place/faro.json",
     "file": "data/api/claims/faro.json",
 -   "at": "2026-11-21T08:34:09.583Z"
-+   "at": "2026-12-01T04:37:37.814Z"
++   "at": "2026-12-01T06:39:00.980Z"
    },
    {
     "path": "events/claims/by-place/lagoa.json",
     "file": "data/api/claims/lagoa.json",
 -   "at": "2026-11-21T08:34:09.933Z"
-+   "at": "2026-12-01T04:37:38.165Z"
++   "at": "2026-12-01T06:39:01.331Z"
    },
    {
     "path": "events/claims/by-place/lagos.json",
     "file": "data/api/claims/lagos.json",
 -   "at": "2026-11-21T08:34:10.285Z"
-+   "at": "2026-12-01T04:37:38.524Z"
++   "at": "2026-12-01T06:39:01.682Z"
    },
    {
     "path": "events/claims/by-place/lisboa.json",
     "file": "data/api/claims/lisboa.json",
 -   "at": "2026-11-21T08:34:10.644Z"
-+   "at": "2026-12-01T04:37:38.881Z"
++   "at": "2026-12-01T06:39:02.036Z"
    },
    {
     "path": "events/claims/by-place/loule.json",
     "file": "data/api/claims/loule.json",
 -   "at": "2026-11-21T08:34:11.134Z"
-+   "at": "2026-12-01T04:37:39.241Z"
++   "at": "2026-12-01T06:39:02.387Z"
    },
    {
     "path": "events/claims/by-place/monchique.json",
     "file": "data/api/claims/monchique.json",
 -   "at": "2026-11-21T08:34:11.492Z"
-+   "at": "2026-12-01T04:37:39.606Z"
++   "at": "2026-12-01T06:39:02.736Z"
    },
    {
     "path": "events/claims/by-place/olhao.json",
     "file": "data/api/claims/olhao.json",
 -   "at": "2026-11-21T08:34:11.861Z"
-+   "at": "2026-12-01T04:37:39.967Z"
++   "at": "2026-12-01T06:39:03.085Z"
    },
    {
     "path": "events/claims/by-place/portimao.json",
     "file": "data/api/claims/portimao.json",
 -   "at": "2026-11-21T08:34:12.215Z"
-+   "at": "2026-12-01T04:37:40.321Z"
++   "at": "2026-12-01T06:39:03.436Z"
    },
    {
     "path": "events/claims/by-place/quarteira.json",
     "file": "data/api/claims/quarteira.json",
 -   "at": "2026-11-21T08:34:12.582Z"
-+   "at": "2026-12-01T04:37:40.707Z"
++   "at": "2026-12-01T06:39:03.781Z"
    },
    {
     "path": "events/claims/by-place/sao-bras-de-alportel.json",
     "file": "data/api/claims/sao-bras-de-alportel.json",
 -   "at": "2026-11-21T08:34:13.075Z"
-+   "at": "2026-12-01T04:37:41.062Z"
++   "at": "2026-12-01T06:39:04.131Z"
    },
    {
     "path": "events/claims/by-place/silves.json",
     "file": "data/api/claims/silves.json",
 -   "at": "2026-11-21T08:34:13.427Z"
-+   "at": "2026-12-01T04:37:41.419Z"
++   "at": "2026-12-01T06:39:04.486Z"
    },
    {
     "path": "events/claims/by-place/tavira.json",
     "file": "data/api/claims/tavira.json",
 -   "at": "2026-11-21T08:34:13.822Z"
-+   "at": "2026-12-01T04:37:41.777Z"
++   "at": "2026-12-01T06:39:04.836Z"
    },
    {
     "path": "events/claims/by-place/vila-do-bispo.json",
     "file": "data/api/claims/vila-do-bispo.json",
 -   "at": "2026-11-21T08:34:14.213Z"
-+   "at": "2026-12-01T04:37:42.131Z"
++   "at": "2026-12-01T06:39:05.192Z"
    },
    {
     "path": "events/claims/by-place/vila-real-de-santo-antonio.json",
     "file": "data/api/claims/vila-real-de-santo-antonio.json",
 -   "at": "2026-11-21T08:34:14.588Z"
-+   "at": "2026-12-01T04:37:42.485Z"
++   "at": "2026-12-01T06:39:05.545Z"
    },
    {
     "path": "history/events/index.json",
     "file": "data/api/history/index.json",
 -   "at": "2026-11-21T08:34:14.959Z"
-+   "at": "2026-12-01T04:37:42.860Z"
++   "at": "2026-12-01T06:39:05.894Z"
    },
    {
     "path": "history/events/albufeira.json",
     "file": "data/api/history/albufeira.json",
 -   "at": "2026-11-21T08:34:15.332Z"
-+   "at": "2026-12-01T04:37:43.230Z"
++   "at": "2026-12-01T06:39:06.241Z"
    },
    {
     "path": "history/events/alcoutim.json",
     "file": "data/api/history/alcoutim.json",
 -   "at": "2026-11-21T08:34:15.690Z"
-+   "at": "2026-12-01T04:37:43.593Z"
++   "at": "2026-12-01T06:39:06.591Z"
    },
    {
     "path": "history/events/algarve.json",
     "file": "data/api/history/algarve.json",
 -   "at": "2026-11-21T08:34:16.043Z"
-+   "at": "2026-12-01T04:37:43.958Z"
++   "at": "2026-12-01T06:39:06.945Z"
    },
    {
     "path": "history/events/aljezur.json",
     "file": "data/api/history/aljezur.json",
 -   "at": "2026-11-21T08:34:16.402Z"
-+   "at": "2026-12-01T04:37:44.356Z"
++   "at": "2026-12-01T06:39:07.300Z"
    },
    {
     "path": "history/events/castro-marim.json",
     "file": "data/api/history/castro-marim.json",
 -   "at": "2026-11-21T08:34:16.753Z"
-+   "at": "2026-12-01T04:37:44.713Z"
++   "at": "2026-12-01T06:39:07.649Z"
    },
    {
     "path": "history/events/faro.json",
     "file": "data/api/history/faro.json",
 -   "at": "2026-11-21T08:34:17.175Z"
-+   "at": "2026-12-01T04:37:45.067Z"
++   "at": "2026-12-01T06:39:07.997Z"
    },
    {
     "path": "history/events/lagoa.json",
     "file": "data/api/history/lagoa.json",
 -   "at": "2026-11-21T08:34:17.619Z"
-+   "at": "2026-12-01T04:37:45.430Z"
++   "at": "2026-12-01T06:39:08.346Z"
    },
    {
     "path": "history/events/lagos.json",
     "file": "data/api/history/lagos.json",
 -   "at": "2026-11-21T08:34:17.975Z"
-+   "at": "2026-12-01T04:37:45.790Z"
++   "at": "2026-12-01T06:39:08.712Z"
    },
    {
     "path": "history/events/lisboa.json",
     "file": "data/api/history/lisboa.json",
 -   "at": "2026-11-21T08:34:18.348Z"
-+   "at": "2026-12-01T04:37:46.164Z"
++   "at": "2026-12-01T06:39:09.107Z"
    },
    {
     "path": "history/events/loule.json",
     "file": "data/api/history/loule.json",
 -   "at": "2026-11-21T08:34:18.711Z"
-+   "at": "2026-12-01T04:37:46.517Z"
++   "at": "2026-12-01T06:39:09.455Z"
    },
    {
     "path": "history/events/monchique.json",
     "file": "data/api/history/monchique.json",
 -   "at": "2026-11-21T08:34:19.070Z"
-+   "at": "2026-12-01T04:37:46.893Z"
++   "at": "2026-12-01T06:39:09.849Z"
    },
    {
     "path": "history/events/olhao.json",
     "file": "data/api/history/olhao.json",
 -   "at": "2026-11-21T08:34:19.428Z"
-+   "at": "2026-12-01T04:37:47.242Z"
++   "at": "2026-12-01T06:39:10.200Z"
    },
    {
     "path": "history/events/portimao.json",
     "file": "data/api/history/portimao.json",
 -   "at": "2026-11-21T08:34:19.775Z"
-+   "at": "2026-12-01T04:37:47.608Z"
++   "at": "2026-12-01T06:39:10.554Z"
    },
    {
     "path": "history/events/quarteira.json",
     "file": "data/api/history/quarteira.json",
 -   "at": "2026-11-21T08:34:20.131Z"
-+   "at": "2026-12-01T04:37:47.962Z"
++   "at": "2026-12-01T06:39:10.925Z"
    },
    {
     "path": "history/events/sao-bras-de-alportel.json",
     "file": "data/api/history/sao-bras-de-alportel.json",
 -   "at": "2026-11-21T08:34:20.506Z"
-+   "at": "2026-12-01T04:37:48.317Z"
++   "at": "2026-12-01T06:39:11.282Z"
    },
    {
     "path": "history/events/silves.json",
     "file": "data/api/history/silves.json",
 -   "at": "2026-11-21T08:34:20.857Z"
-+   "at": "2026-12-01T04:37:48.694Z"
++   "at": "2026-12-01T06:39:11.635Z"
    },
    {
     "path": "history/events/tavira.json",
     "file": "data/api/history/tavira.json",
 -   "at": "2026-11-21T08:34:21.209Z"
-+   "at": "2026-12-01T04:37:49.050Z"
++   "at": "2026-12-01T06:39:11.991Z"
    },
    {
     "path": "history/events/vila-do-bispo.json",
     "file": "data/api/history/vila-do-bispo.json",
 -   "at": "2026-11-21T08:34:21.562Z"
-+   "at": "2026-12-01T04:37:49.485Z"
++   "at": "2026-12-01T06:39:12.429Z"
    },
    {
     "path": "history/events/vila-real-de-santo-antonio.json",
     "file": "data/api/history/vila-real-de-santo-antonio.json",
 -   "at": "2026-11-21T08:34:21.935Z"
-+   "at": "2026-12-01T04:37:49.843Z"
++   "at": "2026-12-01T06:39:12.863Z"
    },
    {
     "path": "sources/index.json",
     "file": "data/api/sources/index.json",
 -   "at": "2026-11-21T08:34:22.254Z"
-+   "at": "2026-12-01T04:37:50.209Z"
++   "at": "2026-12-01T06:39:13.209Z"
    },
    {
     "path": "sources/abusech-threatfox.json",
     "file": "data/api/sources/abusech-threatfox.json",
 -   "at": "2026-11-21T08:34:22.630Z"
-+   "at": "2026-12-01T04:37:50.565Z"
++   "at": "2026-12-01T06:39:13.566Z"
    },
    {
     "path": "sources/abusech-urlhaus.json",
     "file": "data/api/sources/abusech-urlhaus.json",
 -   "at": "2026-11-21T08:34:22.990Z"
-+   "at": "2026-12-01T04:37:50.924Z"
++   "at": "2026-12-01T06:39:13.929Z"
    },
    {
     "path": "sources/adsb-faro.json",
     "file": "data/api/sources/adsb-faro.json",
 -   "at": "2026-11-21T08:34:23.369Z"
-+   "at": "2026-12-01T04:37:51.292Z"
++   "at": "2026-12-01T06:39:14.281Z"
    },
    {
     "path": "sources/adsb-lol-london-airports.json",
     "file": "data/api/sources/adsb-lol-london-airports.json",
 -   "at": "2026-11-21T08:34:23.740Z"
-+   "at": "2026-12-01T04:37:51.664Z"
++   "at": "2026-12-01T06:39:14.630Z"
    },
    {
     "path": "sources/aemtg-praia-da-rocha.json",
     "file": "data/api/sources/aemtg-praia-da-rocha.json",
 -   "at": "2026-11-21T08:34:24.098Z"
-+   "at": "2026-12-01T04:37:52.034Z"
++   "at": "2026-12-01T06:39:14.980Z"
    },
    {
     "path": "sources/agendalx.json",
     "file": "data/api/sources/agendalx.json",
 -   "at": "2026-11-21T08:34:24.460Z"
-+   "at": "2026-12-01T04:37:52.397Z"
++   "at": "2026-12-01T06:39:15.327Z"
    },
    {
     "path": "sources/aguasdoalgarve-disponibilidades-hidricas.json",
     "file": "data/api/sources/aguasdoalgarve-disponibilidades-hidricas.json",
 -   "at": "2026-11-21T08:34:24.818Z"
-+   "at": "2026-12-01T04:37:52.752Z"
++   "at": "2026-12-01T06:39:15.690Z"
    },
    {
     "path": "sources/algarve-evolution.json",
     "file": "data/api/sources/algarve-evolution.json",
 -   "at": "2026-11-21T08:34:25.176Z"
-+   "at": "2026-12-01T04:37:53.106Z"
++   "at": "2026-12-01T06:39:16.044Z"
    },
    {
     "path": "sources/algarveatlas.json",
     "file": "data/api/sources/algarveatlas.json",
 -   "at": "2026-11-21T08:34:25.549Z"
-+   "at": "2026-12-01T04:37:53.460Z"
++   "at": "2026-12-01T06:39:16.472Z"
    },
    {
     "path": "sources/algarvecircle.json",
     "file": "data/api/sources/algarvecircle.json",
 -   "at": "2026-11-21T08:34:25.903Z"
-+   "at": "2026-12-01T04:37:53.820Z"
++   "at": "2026-12-01T06:39:16.830Z"
    },
    {
     "path": "sources/ana.json",
     "file": "data/api/sources/ana.json",
 -   "at": "2026-11-21T08:34:26.257Z"
-+   "at": "2026-12-01T04:37:54.210Z"
++   "at": "2026-12-01T06:39:17.187Z"
    },
    {
     "path": "sources/ana-airports-portugal.json",
     "file": "data/api/sources/ana-airports-portugal.json",
 -   "at": "2026-11-21T08:34:26.632Z"
-+   "at": "2026-12-01T04:37:54.648Z"
++   "at": "2026-12-01T06:39:17.531Z"
    },
    {
     "path": "sources/ansr.json",
     "file": "data/api/sources/ansr.json",
 -   "at": "2026-11-21T08:34:27.064Z"
-+   "at": "2026-12-01T04:37:55.080Z"
++   "at": "2026-12-01T06:39:17.880Z"
    },
    {
     "path": "sources/apa-monitorizacao-agrometeorologica-hidrologica.json",
     "file": "data/api/sources/apa-monitorizacao-agrometeorologica-hidrologica.json",
 -   "at": "2026-11-21T08:34:27.438Z"
-+   "at": "2026-12-01T04:37:55.437Z"
++   "at": "2026-12-01T06:39:18.309Z"
    },
    {
     "path": "sources/apl-tejo-live.json",
     "file": "data/api/sources/apl-tejo-live.json",
 -   "at": "2026-11-21T08:34:27.788Z"
-+   "at": "2026-12-01T04:37:55.796Z"
++   "at": "2026-12-01T06:39:18.660Z"
    },
    {
     "path": "sources/aps-algarve.json",
     "file": "data/api/sources/aps-algarve.json",
 -   "at": "2026-11-21T08:34:28.147Z"
-+   "at": "2026-12-01T04:37:56.165Z"
++   "at": "2026-12-01T06:39:19.010Z"
    },
    {
     "path": "sources/autodromo-algarve.json",
     "file": "data/api/sources/autodromo-algarve.json",
 -   "at": "2026-11-21T08:34:28.505Z"
-+   "at": "2026-12-01T04:37:56.530Z"
++   "at": "2026-12-01T06:39:19.437Z"
    },
    {
     "path": "sources/barbican.json",
     "file": "data/api/sources/barbican.json",
 -   "at": "2026-11-21T08:34:28.872Z"
-+   "at": "2026-12-01T04:37:57.104Z"
++   "at": "2026-12-01T06:39:19.788Z"
    },
    {
     "path": "sources/base-gov-pt.json",
     "file": "data/api/sources/base-gov-pt.json",
 -   "at": "2026-11-21T08:34:29.225Z"
-+   "at": "2026-12-01T04:37:57.459Z"
++   "at": "2026-12-01T06:39:20.137Z"
    },
    {
     "path": "sources/base-gov-pt-portal.json",
     "file": "data/api/sources/base-gov-pt-portal.json",
 -   "at": "2026-11-21T08:34:29.677Z"
-+   "at": "2026-12-01T04:37:57.816Z"
++   "at": "2026-12-01T06:39:20.492Z"
    },
    {
     "path": "sources/bbc-london.json",
     "file": "data/api/sources/bbc-london.json",
 -   "at": "2026-11-21T08:34:30.044Z"
-+   "at": "2026-12-01T04:37:58.167Z"
++   "at": "2026-12-01T06:39:20.841Z"
    },
    {
     "path": "sources/blog-aventar.json",
     "file": "data/api/sources/blog-aventar.json",
 -   "at": "2026-11-21T08:34:30.417Z"
-+   "at": "2026-12-01T04:37:58.520Z"
++   "at": "2026-12-01T06:39:21.192Z"
    },
    {
     "path": "sources/blog-beyond-the-mainframe.json",
     "file": "data/api/sources/blog-beyond-the-mainframe.json",
 -   "at": "2026-11-21T08:34:30.773Z"
-+   "at": "2026-12-01T04:37:58.876Z"
++   "at": "2026-12-01T06:39:21.546Z"
    },
    {
     "path": "sources/blog-blasfemias.json",
     "file": "data/api/sources/blog-blasfemias.json",
 -   "at": "2026-11-21T08:34:31.124Z"
-+   "at": "2026-12-01T04:37:59.233Z"
++   "at": "2026-12-01T06:39:21.893Z"
    },
    {
     "path": "sources/blog-causa-nossa.json",
     "file": "data/api/sources/blog-causa-nossa.json",
 -   "at": "2026-11-21T08:34:31.474Z"
-+   "at": "2026-12-01T04:37:59.586Z"
++   "at": "2026-12-01T06:39:22.243Z"
    },
    {
     "path": "sources/blog-delito-de-opiniao.json",
     "file": "data/api/sources/blog-delito-de-opiniao.json",
 -   "at": "2026-11-21T08:34:31.826Z"
-+   "at": "2026-12-01T04:37:59.947Z"
++   "at": "2026-12-01T06:39:22.598Z"
    },
    {
     "path": "sources/blog-henrique-cruz.json",
     "file": "data/api/sources/blog-henrique-cruz.json",
 -   "at": "2026-11-21T08:34:32.175Z"
-+   "at": "2026-12-01T04:38:00.303Z"
++   "at": "2026-12-01T06:39:22.946Z"
    },
    {
     "path": "sources/blog-ladroes-de-bicicletas.json",
     "file": "data/api/sources/blog-ladroes-de-bicicletas.json",
 -   "at": "2026-11-21T08:34:32.524Z"
-+   "at": "2026-12-01T04:38:00.659Z"
++   "at": "2026-12-01T06:39:23.292Z"
    },
    {
     "path": "sources/blog-matosinhos-tech.json",
     "file": "data/api/sources/blog-matosinhos-tech.json",
 -   "at": "2026-11-21T08:34:32.872Z"
-+   "at": "2026-12-01T04:38:01.019Z"
++   "at": "2026-12-01T06:39:23.645Z"
    },
    {
     "path": "sources/blog-mt-newsletter.json",
     "file": "data/api/sources/blog-mt-newsletter.json",
 -   "at": "2026-11-21T08:34:33.221Z"
-+   "at": "2026-12-01T04:38:01.386Z"
++   "at": "2026-12-01T06:39:24.025Z"
    },
    {
     "path": "sources/blog-o-insurgente.json",
     "file": "data/api/sources/blog-o-insurgente.json",
 -   "at": "2026-11-21T08:34:33.583Z"
-+   "at": "2026-12-01T04:38:01.744Z"
++   "at": "2026-12-01T06:39:24.377Z"
    },
    {
     "path": "sources/blog-portugal-contemporaneo.json",
     "file": "data/api/sources/blog-portugal-contemporaneo.json",
 -   "at": "2026-11-21T08:34:33.937Z"
-+   "at": "2026-12-01T04:38:02.098Z"
++   "at": "2026-12-01T06:39:24.726Z"
    },
    {
     "path": "sources/blog-portugalist.json",
     "file": "data/api/sources/blog-portugalist.json",
 -   "at": "2026-11-21T08:34:34.328Z"
-+   "at": "2026-12-01T04:38:02.458Z"
++   "at": "2026-12-01T06:39:25.079Z"
    },
    {
     "path": "sources/blog-pplware.json",
     "file": "data/api/sources/blog-pplware.json",
 -   "at": "2026-11-21T08:34:34.738Z"
-+   "at": "2026-12-01T04:38:02.815Z"
++   "at": "2026-12-01T06:39:25.441Z"
    },
    {
     "path": "sources/blog-shifter.json",
     "file": "data/api/sources/blog-shifter.json",
 -   "at": "2026-11-21T08:34:35.118Z"
-+   "at": "2026-12-01T04:38:03.194Z"
++   "at": "2026-12-01T06:39:25.795Z"
    },
    {
     "path": "sources/blog-start-lisbon.json",
     "file": "data/api/sources/blog-start-lisbon.json",
 -   "at": "2026-11-21T08:34:35.491Z"
-+   "at": "2026-12-01T04:38:03.560Z"
++   "at": "2026-12-01T06:39:26.145Z"
    },
    {
     "path": "sources/blog-sul-informacao.json",
     "file": "data/api/sources/blog-sul-informacao.json",
 -   "at": "2026-11-21T08:34:35.871Z"
-+   "at": "2026-12-01T04:38:03.929Z"
++   "at": "2026-12-01T06:39:26.496Z"
    },
    {
     "path": "sources/blog-tugatech.json",
     "file": "data/api/sources/blog-tugatech.json",
 -   "at": "2026-11-21T08:34:36.228Z"
-+   "at": "2026-12-01T04:38:04.288Z"
++   "at": "2026-12-01T06:39:26.851Z"
    },
    {
     "path": "sources/blog-unbabel.json",
     "file": "data/api/sources/blog-unbabel.json",
 -   "at": "2026-11-21T08:34:36.608Z"
-+   "at": "2026-12-01T04:38:04.645Z"
++   "at": "2026-12-01T06:39:27.203Z"
    },
    {
     "path": "sources/bluesky.json",
     "file": "data/api/sources/bluesky.json",
 -   "at": "2026-11-21T08:34:36.988Z"
-+   "at": "2026-12-01T04:38:05.002Z"
++   "at": "2026-12-01T06:39:27.558Z"
    },
    {
     "path": "sources/camden-council.json",
     "file": "data/api/sources/camden-council.json",
 -   "at": "2026-11-21T08:34:37.348Z"
-+   "at": "2026-12-01T04:38:05.357Z"
++   "at": "2026-12-01T06:39:27.904Z"
    },
    {
     "path": "sources/cams.json",
     "file": "data/api/sources/cams.json",
 -   "at": "2026-11-21T08:34:37.781Z"
-+   "at": "2026-12-01T04:38:05.744Z"
++   "at": "2026-12-01T06:39:28.275Z"
 +  },
 +  {
 +   "path": "sources/carbon-intensity-london.json",
 +   "file": "data/api/sources/carbon-intensity-london.json",
-+   "at": "2026-12-01T04:38:06.104Z"
++   "at": "2026-12-01T06:39:28.623Z"
    },
    {
     "path": "sources/ccdr-algarve.json",
     "file": "data/api/sources/ccdr-algarve.json",
 -   "at": "2026-11-21T08:34:38.132Z"
-+   "at": "2026-12-01T04:38:06.474Z"
++   "at": "2026-12-01T06:39:28.989Z"
    },
    {
     "path": "sources/cisa-kev.json",
     "file": "data/api/sources/cisa-kev.json",
 -   "at": "2026-11-21T08:34:38.520Z"
-+   "at": "2026-12-01T04:38:06.835Z"
++   "at": "2026-12-01T06:39:29.335Z"
    },
    {
     "path": "sources/city-of-london-corporation.json",
     "file": "data/api/sources/city-of-london-corporation.json",
 -   "at": "2026-11-21T08:34:38.880Z"
-+   "at": "2026-12-01T04:38:07.219Z"
++   "at": "2026-12-01T06:39:29.700Z"
    },
    {
     "path": "sources/cloudflare-radar.json",
     "file": "data/api/sources/cloudflare-radar.json",
 -   "at": "2026-11-21T08:34:39.329Z"
-+   "at": "2026-12-01T04:38:07.576Z"
++   "at": "2026-12-01T06:39:30.050Z"
    },
    {
     "path": "sources/cm-albufeira.json",
     "file": "data/api/sources/cm-albufeira.json",
 -   "at": "2026-11-21T08:34:39.684Z"
-+   "at": "2026-12-01T04:38:07.930Z"
++   "at": "2026-12-01T06:39:30.397Z"
    },
    {
     "path": "sources/cm-castromarim.json",
     "file": "data/api/sources/cm-castromarim.json",
 -   "at": "2026-11-21T08:34:40.110Z"
-+   "at": "2026-12-01T04:38:08.288Z"
++   "at": "2026-12-01T06:39:30.748Z"
    },
    {
     "path": "sources/cm-faro.json",
     "file": "data/api/sources/cm-faro.json",
 -   "at": "2026-11-21T08:34:40.474Z"
-+   "at": "2026-12-01T04:38:08.649Z"
++   "at": "2026-12-01T06:39:31.096Z"
    },
    {
     "path": "sources/cm-lisboa-open-data.json",
     "file": "data/api/sources/cm-lisboa-open-data.json",
 -   "at": "2026-11-21T08:34:40.835Z"
-+   "at": "2026-12-01T04:38:09.010Z"
++   "at": "2026-12-01T06:39:31.447Z"
    },
    {
     "path": "sources/cm-loule.json",
     "file": "data/api/sources/cm-loule.json",
 -   "at": "2026-11-21T08:34:41.187Z"
-+   "at": "2026-12-01T04:38:09.385Z"
++   "at": "2026-12-01T06:39:31.801Z"
    },
    {
     "path": "sources/cm-portimao.json",
     "file": "data/api/sources/cm-portimao.json",
 -   "at": "2026-11-21T08:34:41.544Z"
-+   "at": "2026-12-01T04:38:09.742Z"
++   "at": "2026-12-01T06:39:32.149Z"
    },
    {
     "path": "sources/cm-silves.json",
     "file": "data/api/sources/cm-silves.json",
 -   "at": "2026-11-21T08:34:41.899Z"
-+   "at": "2026-12-01T04:38:10.101Z"
++   "at": "2026-12-01T06:39:32.502Z"
    },
    {
     "path": "sources/cm-tavira.json",
     "file": "data/api/sources/cm-tavira.json",
 -   "at": "2026-11-21T08:34:42.255Z"
-+   "at": "2026-12-01T04:38:10.455Z"
++   "at": "2026-12-01T06:39:32.852Z"
    },
    {
     "path": "sources/cncs-certpt.json",
     "file": "data/api/sources/cncs-certpt.json",
 -   "at": "2026-11-21T08:34:42.605Z"
-+   "at": "2026-12-01T04:38:10.825Z"
++   "at": "2026-12-01T06:39:33.222Z"
    },
    {
     "path": "sources/cnpd-decisions.json",
     "file": "data/api/sources/cnpd-decisions.json",
 -   "at": "2026-11-21T08:34:42.956Z"
-+   "at": "2026-12-01T04:38:11.182Z"
++   "at": "2026-12-01T06:39:33.570Z"
    },
    {
     "path": "sources/companies-house.json",
     "file": "data/api/sources/companies-house.json",
 -   "at": "2026-11-21T08:34:43.317Z"
-+   "at": "2026-12-01T04:38:11.547Z"
++   "at": "2026-12-01T06:39:33.929Z"
    },
    {
     "path": "sources/contracts-finder.json",
     "file": "data/api/sources/contracts-finder.json",
 -   "at": "2026-11-21T08:34:43.682Z"
-+   "at": "2026-12-01T04:38:11.904Z"
++   "at": "2026-12-01T06:39:34.279Z"
    },
    {
     "path": "sources/copernicus-cams.json",
     "file": "data/api/sources/copernicus-cams.json",
 -   "at": "2026-11-21T08:34:44.074Z"
-+   "at": "2026-12-01T04:38:12.267Z"
++   "at": "2026-12-01T06:39:34.635Z"
    },
    {
     "path": "sources/copernicus-cds.json",
     "file": "data/api/sources/copernicus-cds.json",
 -   "at": "2026-11-21T08:34:44.425Z"
-+   "at": "2026-12-01T04:38:12.624Z"
++   "at": "2026-12-01T06:39:34.989Z"
    },
    {
     "path": "sources/copernicus-edo.json",
     "file": "data/api/sources/copernicus-edo.json",
 -   "at": "2026-11-21T08:34:44.772Z"
-+   "at": "2026-12-01T04:38:12.979Z"
++   "at": "2026-12-01T06:39:35.341Z"
    },
    {
     "path": "sources/copernicus-edo-drought.json",
     "file": "data/api/sources/copernicus-edo-drought.json",
 -   "at": "2026-11-21T08:34:45.181Z"
-+   "at": "2026-12-01T04:38:13.339Z"
++   "at": "2026-12-01T06:39:35.687Z"
    },
    {
     "path": "sources/copernicus-efas.json",
     "file": "data/api/sources/copernicus-efas.json",
 -   "at": "2026-11-21T08:34:45.529Z"
-+   "at": "2026-12-01T04:38:13.695Z"
++   "at": "2026-12-01T06:39:36.040Z"
    },
    {
     "path": "sources/copernicus-land.json",
     "file": "data/api/sources/copernicus-land.json",
 -   "at": "2026-11-21T08:34:45.883Z"
-+   "at": "2026-12-01T04:38:14.056Z"
++   "at": "2026-12-01T06:39:36.403Z"
    },
    {
     "path": "sources/copernicus-marine.json",
     "file": "data/api/sources/copernicus-marine.json",
 -   "at": "2026-11-21T08:34:46.243Z"
-+   "at": "2026-12-01T04:38:14.419Z"
++   "at": "2026-12-01T06:39:36.775Z"
    },
    {
     "path": "sources/cordis.json",
     "file": "data/api/sources/cordis.json",
 -   "at": "2026-11-21T08:34:46.594Z"
-+   "at": "2026-12-01T04:38:14.776Z"
++   "at": "2026-12-01T06:39:37.127Z"
    },
    {
     "path": "sources/cp.json",
     "file": "data/api/sources/cp.json",
 -   "at": "2026-11-21T08:34:46.941Z"
-+   "at": "2026-12-01T04:38:15.139Z"
++   "at": "2026-12-01T06:39:37.480Z"
    },
    {
     "path": "sources/cve-org.json",
     "file": "data/api/sources/cve-org.json",
 -   "at": "2026-11-21T08:34:47.330Z"
-+   "at": "2026-12-01T04:38:15.503Z"
++   "at": "2026-12-01T06:39:37.827Z"
    },
    {
     "path": "sources/dadosgov-albufeiras-aguas-publicas-pc.json",
     "file": "data/api/sources/dadosgov-albufeiras-aguas-publicas-pc.json",
 -   "at": "2026-11-21T08:34:47.754Z"
-+   "at": "2026-12-01T04:38:15.856Z"
++   "at": "2026-12-01T06:39:38.180Z"
    },
    {
     "path": "sources/dadosgov-atlas-agua-albufeiras-barragem.json",
     "file": "data/api/sources/dadosgov-atlas-agua-albufeiras-barragem.json",
 -   "at": "2026-11-21T08:34:48.107Z"
-+   "at": "2026-12-01T04:38:16.211Z"
++   "at": "2026-12-01T06:39:38.532Z"
    },
    {
     "path": "sources/dadosgov-paap-nivel-pleno-armazenamento.json",
     "file": "data/api/sources/dadosgov-paap-nivel-pleno-armazenamento.json",
 -   "at": "2026-11-21T08:34:48.464Z"
-+   "at": "2026-12-01T04:38:16.785Z"
++   "at": "2026-12-01T06:39:38.959Z"
    },
    {
     "path": "sources/data-police-uk.json",
     "file": "data/api/sources/data-police-uk.json",
 -   "at": "2026-11-21T08:34:48.827Z"
-+   "at": "2026-12-01T04:38:17.149Z"
++   "at": "2026-12-01T06:39:39.323Z"
    },
    {
     "path": "sources/defra-uk-air.json",
     "file": "data/api/sources/defra-uk-air.json",
 -   "at": "2026-11-21T08:34:49.182Z"
-+   "at": "2026-12-01T04:38:17.500Z"
++   "at": "2026-12-01T06:39:39.670Z"
    },
    {
     "path": "sources/dgadr-albufeiras-hidroagricolas.json",
     "file": "data/api/sources/dgadr-albufeiras-hidroagricolas.json",
 -   "at": "2026-11-21T08:34:49.534Z"
-+   "at": "2026-12-01T04:38:17.874Z"
++   "at": "2026-12-01T06:39:40.018Z"
    },
    {
     "path": "sources/ea-flood.json",
     "file": "data/api/sources/ea-flood.json",
 -   "at": "2026-11-21T08:34:49.891Z"
-+   "at": "2026-12-01T04:38:18.234Z"
++   "at": "2026-12-01T06:39:40.365Z"
 +  },
 +  {
 +   "path": "sources/ea-thames-tide.json",
 +   "file": "data/api/sources/ea-thames-tide.json",
-+   "at": "2026-12-01T04:38:18.585Z"
++   "at": "2026-12-01T06:39:40.714Z"
    },
    {
     "path": "sources/ea-water-situation-reports-thames.json",
     "file": "data/api/sources/ea-water-situation-reports-thames.json",
 -   "at": "2026-11-21T08:34:50.250Z"
-+   "at": "2026-12-01T04:38:18.939Z"
++   "at": "2026-12-01T06:39:41.065Z"
    },
    {
     "path": "sources/ecmwf-open-data.json",
     "file": "data/api/sources/ecmwf-open-data.json",
 -   "at": "2026-11-21T08:34:50.605Z"
-+   "at": "2026-12-01T04:38:19.292Z"
++   "at": "2026-12-01T06:39:41.418Z"
    },
    {
     "path": "sources/edia-alqueva-dados.json",
     "file": "data/api/sources/edia-alqueva-dados.json",
 -   "at": "2026-11-21T08:34:50.957Z"
-+   "at": "2026-12-01T04:38:19.643Z"
++   "at": "2026-12-01T06:39:41.768Z"
    },
    {
     "path": "sources/eea-air-quality-download.json",
     "file": "data/api/sources/eea-air-quality-download.json",
 -   "at": "2026-11-21T08:34:51.307Z"
-+   "at": "2026-12-01T04:38:20.016Z"
++   "at": "2026-12-01T06:39:42.119Z"
    },
    {
     "path": "sources/enisa.json",
     "file": "data/api/sources/enisa.json",
 -   "at": "2026-11-21T08:34:51.665Z"
-+   "at": "2026-12-01T04:38:20.373Z"
++   "at": "2026-12-01T06:39:42.477Z"
    },
    {
     "path": "sources/enisa-pubs.json",
     "file": "data/api/sources/enisa-pubs.json",
 -   "at": "2026-11-21T08:34:52.017Z"
-+   "at": "2026-12-01T04:38:20.724Z"
++   "at": "2026-12-01T06:39:42.827Z"
    },
    {
     "path": "sources/eu-fts.json",
     "file": "data/api/sources/eu-fts.json",
 -   "at": "2026-11-21T08:34:52.372Z"
-+   "at": "2026-12-01T04:38:21.207Z"
++   "at": "2026-12-01T06:39:43.192Z"
    },
    {
     "path": "sources/eu-open-data-portal.json",
     "file": "data/api/sources/eu-open-data-portal.json",
 -   "at": "2026-11-21T08:34:52.729Z"
-+   "at": "2026-12-01T04:38:21.566Z"
++   "at": "2026-12-01T06:39:43.540Z"
    },
    {
     "path": "sources/eurostat-api.json",
     "file": "data/api/sources/eurostat-api.json",
 -   "at": "2026-11-21T08:34:53.080Z"
-+   "at": "2026-12-01T04:38:21.950Z"
++   "at": "2026-12-01T06:39:43.896Z"
    },
    {
     "path": "sources/eurostat-tourism.json",
     "file": "data/api/sources/eurostat-tourism.json",
 -   "at": "2026-11-21T08:34:53.450Z"
-+   "at": "2026-12-01T04:38:22.325Z"
++   "at": "2026-12-01T06:39:44.257Z"
    },
    {
     "path": "sources/euvd.json",
     "file": "data/api/sources/euvd.json",
 -   "at": "2026-11-21T08:34:53.801Z"
-+   "at": "2026-12-01T04:38:22.690Z"
++   "at": "2026-12-01T06:39:44.612Z"
    },
    {
     "path": "sources/eventbrite.json",
     "file": "data/api/sources/eventbrite.json",
 -   "at": "2026-11-21T08:34:54.152Z"
-+   "at": "2026-12-01T04:38:23.042Z"
++   "at": "2026-12-01T06:39:44.971Z"
    },
    {
     "path": "sources/eventbrite-portimao-digital-nomads.json",
     "file": "data/api/sources/eventbrite-portimao-digital-nomads.json",
 -   "at": "2026-11-21T08:34:54.505Z"
-+   "at": "2026-12-01T04:38:23.494Z"
++   "at": "2026-12-01T06:39:45.325Z"
    },
    {
     "path": "sources/events-pt.json",
     "file": "data/api/sources/events-pt.json",
 -   "at": "2026-11-21T08:34:54.879Z"
-+   "at": "2026-12-01T04:38:23.862Z"
++   "at": "2026-12-01T06:39:45.669Z"
    },
    {
     "path": "sources/facebook-autodromo.json",
     "file": "data/api/sources/facebook-autodromo.json",
 -   "at": "2026-11-21T08:34:55.233Z"
-+   "at": "2026-12-01T04:38:24.216Z"
++   "at": "2026-12-01T06:39:46.032Z"
    },
    {
     "path": "sources/first-epss.json",
     "file": "data/api/sources/first-epss.json",
 -   "at": "2026-11-21T08:34:55.659Z"
-+   "at": "2026-12-01T04:38:24.587Z"
++   "at": "2026-12-01T06:39:46.381Z"
    },
    {
     "path": "sources/gatwick-airport.json",
     "file": "data/api/sources/gatwick-airport.json",
 -   "at": "2026-11-21T08:34:56.054Z"
-+   "at": "2026-12-01T04:38:25.072Z"
++   "at": "2026-12-01T06:39:46.730Z"
    },
    {
     "path": "sources/github-api.json",
@@ -38385,496 +38410,522 @@ index 90baa63..2b2451e 100644
 -   "path": "sources/github-pt.json",
 -   "file": "data/api/sources/github-pt.json",
 -   "at": "2026-11-21T08:34:56.837Z"
-+   "at": "2026-12-01T04:38:25.427Z"
++   "at": "2026-12-01T06:39:47.080Z"
    },
    {
     "path": "sources/google-news.json",
     "file": "data/api/sources/google-news.json",
 -   "at": "2026-11-21T08:34:57.204Z"
-+   "at": "2026-12-01T04:38:25.785Z"
++   "at": "2026-12-01T06:39:47.441Z"
    },
    {
     "path": "sources/google-web-risk.json",
     "file": "data/api/sources/google-web-risk.json",
 -   "at": "2026-11-21T08:34:57.560Z"
-+   "at": "2026-12-01T04:38:26.135Z"
++   "at": "2026-12-01T06:39:47.794Z"
    },
    {
     "path": "sources/heathrow-airport.json",
     "file": "data/api/sources/heathrow-airport.json",
 -   "at": "2026-11-21T08:34:57.916Z"
-+   "at": "2026-12-01T04:38:26.492Z"
++   "at": "2026-12-01T06:39:48.146Z"
    },
    {
     "path": "sources/impic-dados-gov-pt.json",
     "file": "data/api/sources/impic-dados-gov-pt.json",
 -   "at": "2026-11-21T08:34:58.271Z"
-+   "at": "2026-12-01T04:38:26.861Z"
++   "at": "2026-12-01T06:39:48.508Z"
    },
    {
     "path": "sources/ine-tourism-by-residence.json",
     "file": "data/api/sources/ine-tourism-by-residence.json",
 -   "at": "2026-11-21T08:34:58.638Z"
-+   "at": "2026-12-01T04:38:27.220Z"
++   "at": "2026-12-01T06:39:48.859Z"
    },
    {
     "path": "sources/ioda.json",
     "file": "data/api/sources/ioda.json",
 -   "at": "2026-11-21T08:34:59.071Z"
-+   "at": "2026-12-01T04:38:27.577Z"
++   "at": "2026-12-01T06:39:49.220Z"
    },
    {
     "path": "sources/ipma-city-forecasts.json",
     "file": "data/api/sources/ipma-city-forecasts.json",
 -   "at": "2026-11-21T08:34:59.463Z"
-+   "at": "2026-12-01T04:38:27.969Z"
++   "at": "2026-12-01T06:39:49.576Z"
    },
    {
     "path": "sources/ipma-fire-risk.json",
     "file": "data/api/sources/ipma-fire-risk.json",
 -   "at": "2026-11-21T08:34:59.818Z"
-+   "at": "2026-12-01T04:38:28.359Z"
++   "at": "2026-12-01T06:39:49.941Z"
    },
    {
     "path": "sources/ipma-observations.json",
     "file": "data/api/sources/ipma-observations.json",
 -   "at": "2026-11-21T08:35:00.172Z"
-+   "at": "2026-12-01T04:38:28.712Z"
++   "at": "2026-12-01T06:39:50.291Z"
    },
    {
     "path": "sources/ipma-sea.json",
     "file": "data/api/sources/ipma-sea.json",
 -   "at": "2026-11-21T08:35:00.528Z"
-+   "at": "2026-12-01T04:38:29.070Z"
++   "at": "2026-12-01T06:39:50.641Z"
    },
    {
     "path": "sources/ipma-uv.json",
     "file": "data/api/sources/ipma-uv.json",
 -   "at": "2026-11-21T08:35:00.885Z"
-+   "at": "2026-12-01T04:38:29.425Z"
++   "at": "2026-12-01T06:39:50.996Z"
    },
    {
     "path": "sources/ipma-warnings.json",
     "file": "data/api/sources/ipma-warnings.json",
 -   "at": "2026-11-21T08:35:01.237Z"
-+   "at": "2026-12-01T04:38:29.839Z"
++   "at": "2026-12-01T06:39:51.388Z"
    },
    {
     "path": "sources/jrc-pvgis.json",
     "file": "data/api/sources/jrc-pvgis.json",
 -   "at": "2026-11-21T08:35:01.593Z"
-+   "at": "2026-12-01T04:38:30.193Z"
++   "at": "2026-12-01T06:39:51.736Z"
    },
    {
     "path": "sources/laqn.json",
     "file": "data/api/sources/laqn.json",
 -   "at": "2026-11-21T08:35:01.942Z"
-+   "at": "2026-12-01T04:38:30.893Z"
++   "at": "2026-12-01T06:39:52.086Z"
    },
    {
     "path": "sources/linkedin.json",
     "file": "data/api/sources/linkedin.json",
 -   "at": "2026-11-21T08:35:02.294Z"
-+   "at": "2026-12-01T04:38:31.256Z"
++   "at": "2026-12-01T06:39:52.492Z"
    },
    {
     "path": "sources/lisboa-pt.json",
     "file": "data/api/sources/lisboa-pt.json",
 -   "at": "2026-11-21T08:35:02.650Z"
-+   "at": "2026-12-01T04:38:31.612Z"
++   "at": "2026-12-01T06:39:52.836Z"
    },
    {
     "path": "sources/london-centric.json",
     "file": "data/api/sources/london-centric.json",
 -   "at": "2026-11-21T08:35:02.997Z"
-+   "at": "2026-12-01T04:38:31.962Z"
++   "at": "2026-12-01T06:39:53.184Z"
    },
    {
     "path": "sources/london-city-airport.json",
     "file": "data/api/sources/london-city-airport.json",
 -   "at": "2026-11-21T08:35:03.415Z"
-+   "at": "2026-12-01T04:38:32.319Z"
++   "at": "2026-12-01T06:39:53.531Z"
    },
    {
     "path": "sources/london-datastore.json",
     "file": "data/api/sources/london-datastore.json",
 -   "at": "2026-11-21T08:35:03.850Z"
-+   "at": "2026-12-01T04:38:32.680Z"
++   "at": "2026-12-01T06:39:53.878Z"
    },
    {
     "path": "sources/london-datastore-london-reservoir-levels.json",
     "file": "data/api/sources/london-datastore-london-reservoir-levels.json",
 -   "at": "2026-11-21T08:35:04.204Z"
-+   "at": "2026-12-01T04:38:33.041Z"
++   "at": "2026-12-01T06:39:54.301Z"
    },
    {
     "path": "sources/london-gov-uk-events.json",
     "file": "data/api/sources/london-gov-uk-events.json",
 -   "at": "2026-11-21T08:35:04.561Z"
-+   "at": "2026-12-01T04:38:33.406Z"
++   "at": "2026-12-01T06:39:54.648Z"
    },
    {
     "path": "sources/london-luton-airport.json",
     "file": "data/api/sources/london-luton-airport.json",
 -   "at": "2026-11-21T08:35:04.911Z"
-+   "at": "2026-12-01T04:38:33.782Z"
++   "at": "2026-12-01T06:39:54.997Z"
    },
    {
     "path": "sources/londonist.json",
     "file": "data/api/sources/londonist.json",
 -   "at": "2026-11-21T08:35:05.263Z"
-+   "at": "2026-12-01T04:38:34.134Z"
++   "at": "2026-12-01T06:39:55.352Z"
    },
    {
     "path": "sources/luma.json",
     "file": "data/api/sources/luma.json",
 -   "at": "2026-11-21T08:35:05.623Z"
-+   "at": "2026-12-01T04:38:34.487Z"
++   "at": "2026-12-01T06:39:55.705Z"
    },
    {
     "path": "sources/mastodon.json",
     "file": "data/api/sources/mastodon.json",
 -   "at": "2026-11-21T08:35:05.984Z"
-+   "at": "2026-12-01T04:38:34.847Z"
++   "at": "2026-12-01T06:39:56.052Z"
    },
    {
     "path": "sources/meetup.json",
     "file": "data/api/sources/meetup.json",
 -   "at": "2026-11-21T08:35:06.336Z"
-+   "at": "2026-12-01T04:38:35.214Z"
++   "at": "2026-12-01T06:39:56.403Z"
    },
    {
     "path": "sources/meetup-start-algarve.json",
     "file": "data/api/sources/meetup-start-algarve.json",
 -   "at": "2026-11-21T08:35:06.694Z"
-+   "at": "2026-12-01T04:38:35.569Z"
++   "at": "2026-12-01T06:39:56.752Z"
    },
    {
     "path": "sources/meo-beachcam.json",
     "file": "data/api/sources/meo-beachcam.json",
 -   "at": "2026-11-21T08:35:07.058Z"
-+   "at": "2026-12-01T04:38:35.923Z"
++   "at": "2026-12-01T06:39:57.097Z"
    },
    {
     "path": "sources/met-office-datahub.json",
     "file": "data/api/sources/met-office-datahub.json",
 -   "at": "2026-11-21T08:35:07.406Z"
-+   "at": "2026-12-01T04:38:36.288Z"
++   "at": "2026-12-01T06:39:57.446Z"
    },
    {
     "path": "sources/meta.json",
     "file": "data/api/sources/meta.json",
 -   "at": "2026-11-21T08:35:07.756Z"
-+   "at": "2026-12-01T04:38:36.643Z"
++   "at": "2026-12-01T06:39:57.792Z"
    },
    {
     "path": "sources/meteoalarm-eu.json",
     "file": "data/api/sources/meteoalarm-eu.json",
 -   "at": "2026-11-21T08:35:08.109Z"
-+   "at": "2026-12-01T04:38:36.996Z"
++   "at": "2026-12-01T06:39:58.145Z"
    },
    {
     "path": "sources/meteoalarm-pt.json",
     "file": "data/api/sources/meteoalarm-pt.json",
 -   "at": "2026-11-21T08:35:08.460Z"
-+   "at": "2026-12-01T04:38:37.350Z"
++   "at": "2026-12-01T06:39:58.495Z"
    },
    {
     "path": "sources/national-rail-darwin.json",
     "file": "data/api/sources/national-rail-darwin.json",
 -   "at": "2026-11-21T08:35:08.828Z"
-+   "at": "2026-12-01T04:38:37.702Z"
++   "at": "2026-12-01T06:39:58.845Z"
    },
    {
     "path": "sources/ncsc-advisories.json",
     "file": "data/api/sources/ncsc-advisories.json",
 -   "at": "2026-11-21T08:35:09.223Z"
-+   "at": "2026-12-01T04:38:38.057Z"
++   "at": "2026-12-01T06:39:59.194Z"
    },
    {
     "path": "sources/nvd.json",
     "file": "data/api/sources/nvd.json",
 -   "at": "2026-11-21T08:35:09.577Z"
-+   "at": "2026-12-01T04:38:38.412Z"
++   "at": "2026-12-01T06:39:59.544Z"
    },
    {
     "path": "sources/nvd-cve.json",
     "file": "data/api/sources/nvd-cve.json",
 -   "at": "2026-11-21T08:35:09.946Z"
-+   "at": "2026-12-01T04:38:38.775Z"
++   "at": "2026-12-01T06:39:59.889Z"
    },
    {
     "path": "sources/nvd-kev.json",
     "file": "data/api/sources/nvd-kev.json",
 -   "at": "2026-11-21T08:35:10.292Z"
-+   "at": "2026-12-01T04:38:39.145Z"
++   "at": "2026-12-01T06:40:00.241Z"
    },
    {
     "path": "sources/odiariodeportugal.json",
     "file": "data/api/sources/odiariodeportugal.json",
 -   "at": "2026-11-21T08:35:10.665Z"
-+   "at": "2026-12-01T04:38:39.534Z"
++   "at": "2026-12-01T06:40:00.588Z"
    },
    {
     "path": "sources/on-london.json",
     "file": "data/api/sources/on-london.json",
 -   "at": "2026-11-21T08:35:11.074Z"
-+   "at": "2026-12-01T04:38:40.086Z"
++   "at": "2026-12-01T06:40:00.938Z"
    },
    {
     "path": "sources/ons-travel-trends.json",
     "file": "data/api/sources/ons-travel-trends.json",
 -   "at": "2026-11-21T08:35:11.440Z"
-+   "at": "2026-12-01T04:38:40.450Z"
++   "at": "2026-12-01T06:40:01.288Z"
    },
    {
     "path": "sources/open-meteo-london.json",
     "file": "data/api/sources/open-meteo-london.json",
 -   "at": "2026-11-21T08:35:11.809Z"
-+   "at": "2026-12-01T04:38:40.807Z"
++   "at": "2026-12-01T06:40:01.637Z"
    },
    {
     "path": "sources/perplexity.json",
     "file": "data/api/sources/perplexity.json",
 -   "at": "2026-11-21T08:35:12.167Z"
-+   "at": "2026-12-01T04:38:41.175Z"
++   "at": "2026-12-01T06:40:02.000Z"
    },
    {
     "path": "sources/portugal-tech-week.json",
     "file": "data/api/sources/portugal-tech-week.json",
 -   "at": "2026-11-21T08:35:12.520Z"
-+   "at": "2026-12-01T04:38:41.535Z"
++   "at": "2026-12-01T06:40:02.346Z"
    },
    {
     "path": "sources/portugalmotogp.json",
     "file": "data/api/sources/portugalmotogp.json",
 -   "at": "2026-11-21T08:35:12.868Z"
-+   "at": "2026-12-01T04:38:41.886Z"
++   "at": "2026-12-01T06:40:02.697Z"
    },
    {
     "path": "sources/ripestat.json",
     "file": "data/api/sources/ripestat.json",
 -   "at": "2026-11-21T08:35:13.241Z"
-+   "at": "2026-12-01T04:38:42.242Z"
++   "at": "2026-12-01T06:40:03.046Z"
    },
    {
     "path": "sources/shadowserver.json",
     "file": "data/api/sources/shadowserver.json",
 -   "at": "2026-11-21T08:35:13.594Z"
-+   "at": "2026-12-01T04:38:42.604Z"
++   "at": "2026-12-01T06:40:03.408Z"
    },
    {
     "path": "sources/sideevents-guide.json",
     "file": "data/api/sources/sideevents-guide.json",
 -   "at": "2026-11-21T08:35:13.947Z"
-+   "at": "2026-12-01T04:38:42.977Z"
++   "at": "2026-12-01T06:40:03.754Z"
    },
    {
     "path": "sources/skylinewebcams.json",
     "file": "data/api/sources/skylinewebcams.json",
 -   "at": "2026-11-21T08:35:14.337Z"
-+   "at": "2026-12-01T04:38:43.348Z"
++   "at": "2026-12-01T06:40:04.100Z"
    },
    {
     "path": "sources/snirh-apa.json",
     "file": "data/api/sources/snirh-apa.json",
 -   "at": "2026-11-21T08:35:14.701Z"
-+   "at": "2026-12-01T04:38:43.700Z"
++   "at": "2026-12-01T06:40:04.445Z"
    },
    {
     "path": "sources/social.json",
     "file": "data/api/sources/social.json",
 -   "at": "2026-11-21T08:35:15.053Z"
-+   "at": "2026-12-01T04:38:44.055Z"
++   "at": "2026-12-01T06:40:04.803Z"
    },
    {
     "path": "sources/southbank-centre.json",
     "file": "data/api/sources/southbank-centre.json",
 -   "at": "2026-11-21T08:35:15.408Z"
-+   "at": "2026-12-01T04:38:44.428Z"
++   "at": "2026-12-01T06:40:05.153Z"
    },
    {
     "path": "sources/stansted-airport.json",
     "file": "data/api/sources/stansted-airport.json",
 -   "at": "2026-11-21T08:35:15.771Z"
-+   "at": "2026-12-01T04:38:44.784Z"
++   "at": "2026-12-01T06:40:05.502Z"
    },
    {
     "path": "sources/storm-charles-archive.json",
     "file": "data/api/sources/storm-charles-archive.json",
 -   "at": "2026-11-21T08:35:16.142Z"
-+   "at": "2026-12-01T04:38:45.145Z"
++   "at": "2026-12-01T06:40:05.848Z"
    },
    {
     "path": "sources/teatro-das-figuras.json",
     "file": "data/api/sources/teatro-das-figuras.json",
 -   "at": "2026-11-21T08:35:16.501Z"
-+   "at": "2026-12-01T04:38:45.507Z"
++   "at": "2026-12-01T06:40:06.200Z"
    },
    {
     "path": "sources/ted-api.json",
     "file": "data/api/sources/ted-api.json",
 -   "at": "2026-11-21T08:35:16.935Z"
-+   "at": "2026-12-01T04:38:45.864Z"
++   "at": "2026-12-01T06:40:06.548Z"
    },
    {
     "path": "sources/telegram-algarvevents.json",
     "file": "data/api/sources/telegram-algarvevents.json",
 -   "at": "2026-11-21T08:35:17.286Z"
-+   "at": "2026-12-01T04:38:46.216Z"
++   "at": "2026-12-01T06:40:06.903Z"
 +  },
 +  {
 +   "path": "sources/tfl-bikepoint.json",
 +   "file": "data/api/sources/tfl-bikepoint.json",
-+   "at": "2026-12-01T04:38:46.574Z"
++   "at": "2026-12-01T06:40:07.256Z"
    },
    {
     "path": "sources/tfl-jamcams.json",
     "file": "data/api/sources/tfl-jamcams.json",
 -   "at": "2026-11-21T08:35:17.642Z"
-+   "at": "2026-12-01T04:38:46.929Z"
++   "at": "2026-12-01T06:40:07.605Z"
 +  },
 +  {
 +   "path": "sources/tfl-road-disruptions.json",
 +   "file": "data/api/sources/tfl-road-disruptions.json",
-+   "at": "2026-12-01T04:38:47.283Z"
++   "at": "2026-12-01T06:40:07.961Z"
 +  },
 +  {
 +   "path": "sources/tfl-status.json",
 +   "file": "data/api/sources/tfl-status.json",
-+   "at": "2026-12-01T04:38:47.657Z"
++   "at": "2026-12-01T06:40:08.310Z"
    },
    {
     "path": "sources/tfl-unified-api.json",
     "file": "data/api/sources/tfl-unified-api.json",
 -   "at": "2026-11-21T08:35:18.080Z"
-+   "at": "2026-12-01T04:38:48.007Z"
++   "at": "2026-12-01T06:40:08.663Z"
    },
    {
     "path": "sources/thames-water-reservoir-levels.json",
     "file": "data/api/sources/thames-water-reservoir-levels.json",
 -   "at": "2026-11-21T08:35:18.433Z"
-+   "at": "2026-12-01T04:38:48.362Z"
++   "at": "2026-12-01T06:40:09.009Z"
    },
    {
     "path": "sources/the-guardian-london.json",
     "file": "data/api/sources/the-guardian-london.json",
 -   "at": "2026-11-21T08:35:18.808Z"
-+   "at": "2026-12-01T04:38:48.793Z"
++   "at": "2026-12-01T06:40:09.371Z"
    },
    {
     "path": "sources/theportugalnews.json",
     "file": "data/api/sources/theportugalnews.json",
 -   "at": "2026-11-21T08:35:19.163Z"
-+   "at": "2026-12-01T04:38:49.152Z"
++   "at": "2026-12-01T06:40:09.717Z"
    },
    {
     "path": "sources/tiktok.json",
     "file": "data/api/sources/tiktok.json",
 -   "at": "2026-11-21T08:35:19.513Z"
-+   "at": "2026-12-01T04:38:49.509Z"
++   "at": "2026-12-01T06:40:10.078Z"
    },
    {
     "path": "sources/turismo-portugal.json",
     "file": "data/api/sources/turismo-portugal.json",
 -   "at": "2026-11-21T08:35:19.943Z"
-+   "at": "2026-12-01T04:38:49.862Z"
++   "at": "2026-12-01T06:40:10.427Z"
    },
    {
     "path": "sources/turismo-portugal-travelbi.json",
     "file": "data/api/sources/turismo-portugal-travelbi.json",
 -   "at": "2026-11-21T08:35:20.307Z"
-+   "at": "2026-12-01T04:38:50.218Z"
++   "at": "2026-12-01T06:40:10.778Z"
    },
    {
     "path": "sources/ualg.json",
     "file": "data/api/sources/ualg.json",
 -   "at": "2026-11-21T08:35:20.662Z"
-+   "at": "2026-12-01T04:38:50.596Z"
++   "at": "2026-12-01T06:40:11.123Z"
    },
    {
     "path": "sources/ukceh-water-resources-portal.json",
     "file": "data/api/sources/ukceh-water-resources-portal.json",
 -   "at": "2026-11-21T08:35:21.015Z"
-+   "at": "2026-12-01T04:38:50.953Z"
++   "at": "2026-12-01T06:40:11.472Z"
    },
    {
     "path": "sources/visitalgarve.json",
     "file": "data/api/sources/visitalgarve.json",
 -   "at": "2026-11-21T08:35:21.373Z"
-+   "at": "2026-12-01T04:38:51.307Z"
++   "at": "2026-12-01T06:40:11.823Z"
    },
    {
     "path": "sources/visitlisboa.json",
     "file": "data/api/sources/visitlisboa.json",
 -   "at": "2026-11-21T08:35:21.726Z"
-+   "at": "2026-12-01T04:38:51.668Z"
++   "at": "2026-12-01T06:40:12.215Z"
    },
    {
     "path": "sources/x-motogp.json",
     "file": "data/api/sources/x-motogp.json",
 -   "at": "2026-11-21T08:35:22.096Z"
-+   "at": "2026-12-01T04:38:52.024Z"
++   "at": "2026-12-01T06:40:12.564Z"
    },
    {
     "path": "sources/x-twitter.json",
     "file": "data/api/sources/x-twitter.json",
 -   "at": "2026-11-21T08:35:22.455Z"
-+   "at": "2026-12-01T04:38:52.457Z"
++   "at": "2026-12-01T06:40:12.995Z"
    },
    {
     "path": "sources/youtube.json",
     "file": "data/api/sources/youtube.json",
 -   "at": "2026-11-21T08:35:22.808Z"
-+   "at": "2026-12-01T04:38:52.818Z"
++   "at": "2026-12-01T06:40:13.415Z"
    },
    {
     "path": "sources/youtube-data-api.json",
     "file": "data/api/sources/youtube-data-api.json",
 -   "at": "2026-11-21T08:35:23.169Z"
-+   "at": "2026-12-01T04:38:53.259Z"
++   "at": "2026-12-01T06:40:13.831Z"
    },
    {
     "path": "sources/youtube-replays.json",
     "file": "data/api/sources/youtube-replays.json",
 -   "at": "2026-11-21T08:35:23.516Z"
-+   "at": "2026-12-01T04:38:53.630Z"
++   "at": "2026-12-01T06:40:14.179Z"
    },
    {
     "path": "sources/gaps.json",
     "file": "data/api/sources/gaps.json",
 -   "at": "2026-11-21T08:35:23.876Z"
-+   "at": "2026-12-01T04:38:53.985Z"
++   "at": "2026-12-01T06:40:14.606Z"
    },
    {
     "path": "events-pt/latest.json",
     "file": "data/api/events-pt.json",
 -   "at": "2026-11-21T08:35:24.306Z"
-+   "at": "2026-12-01T04:38:54.401Z"
++   "at": "2026-12-01T06:40:15.032Z"
    },
    {
     "path": "https://promptugal.news/api/v1/sites.json",
     "file": "data/sites/sites.json",
 -   "at": "2026-11-21T08:35:24.788Z"
-+   "at": "2026-12-01T04:38:55.084Z"
++   "at": "2026-12-01T06:40:15.595Z"
    }
   ],
   "failed": [],
 - "finished": "2026-11-21T08:35:24.788Z"
-+ "finished": "2026-12-01T04:38:55.084Z"
++ "finished": "2026-12-01T06:40:15.595Z"
  }
 diff --git a/data/sites/sites.json b/data/sites/sites.json
-index 6541482..6fb9e3d 100644
+index 6541482..040ce50 100644
 --- a/data/sites/sites.json
 +++ b/data/sites/sites.json
 @@ -1,6 +1,6 @@
  {
   "about": "The registry of every *.promptugal.news site (Dinis, 18 November 2026, about 22:00 UTC: board/guidance/2026-11-18-the-sites-bar.md), published at promptugal.news/api/v1/sites.json and read by the sites bar on every site. Data, not code. Each site's version and last change are read from its own /version.json; its preview is its own /preview.svg. dev@PrompTugal.dinis keeps the list; a site lead asks to change its line or mark. The one lines are designer@'s (design/sites-bar/sites-bar.html.txt).",
 - "version": "v0.1.1978",
-+ "version": "v0.1.2542",
++ "version": "v0.1.2549",
   "sites": [
    {
     "id": "news",
+diff --git a/src/assets/render.mjs b/src/assets/render.mjs
+index c35e5d4..d54f773 100644
+--- a/src/assets/render.mjs
++++ b/src/assets/render.mjs
+@@ -51,7 +51,11 @@ export const addDays = (day, n) => { const t = ymd(day); return new Date(Date.UT
+ const okItem = (e) => e && typeof e === 'object' && typeof e.name === 'string' && e.name.trim() && okDate(e.startDate) && (e.endDate == null || e.endDate === '' || okDate(e.endDate));
+ const pid = (p, fallback) => (okId(p) ? p : okId(fallback) ? fallback : 'algarve');
+ const arr = (a) => (Array.isArray(a) ? a : []);
+-export const readItemsOf = (f, place) => arr(f?.events).filter(okItem).map((e) => ({ kind: 'read', place: pid(e.place, place), e, by: typeof f?.by === 'string' ? f.by : '' }));
++// Sources kept off until cl-6.rights lifts R19 (cl-6.rights, 1 Dec 2026, register/home-events-row.md Addendum 1): Tavira's council agenda and
++// Teatro das Figuras. Matched on the event's own link, in the build and in the browser alike.
++const OFF_HOSTS = new Set(['cm-tavira.pt', 'www.cm-tavira.pt', 'teatrodasfiguras.pt', 'www.teatrodasfiguras.pt']);
++export const offHost = (u) => { try { return OFF_HOSTS.has(new URL(u).hostname.toLowerCase()); } catch { return false; } };
++export const readItemsOf = (f, place) => arr(f?.events).filter(okItem).filter((e) => !offHost(e.url)).map((e) => ({ kind: 'read', place: pid(e.place, place), e, by: typeof f?.by === 'string' ? f.by : '' }));
+ // Provenance on every item (Dinis, 18 Nov 2026 ~19:00 UTC): how it was read, by what, and who shows it here.
+ const SHOWN = 'shown here by events.b@PrompTugal.dinis (an AI agent)';
+ const readHow = (it) => `read by ${it.by ? clean(it.by).slice(0, 200) : 'a collector not stated'}, on data.promptugal.news; ${SHOWN}`;
+@@ -206,7 +210,7 @@ export function listHtml(items, opts = {}) { const L = listTree(items, opts); re
+ // The same rules as the data gate (scripts/check-data.mjs): an item that fails them is dropped.
+ const okDn = (d) => d == null || d === '' || okDate(d);
+ export const okHistVal = (v) => v == null || (typeof v === 'string' && v.length <= 500) || (typeof v === 'number' && Number.isFinite(v));
+-export const okHistEvent = (e) => !!e && typeof e === 'object' && okUrl(e.url) && !!e.first && typeof e.first === 'object' && typeof e.first.name === 'string' && e.first.name.trim() !== '' && e.first.name.length <= 2000
++export const okHistEvent = (e) => !!e && typeof e === 'object' && okUrl(e.url) && !offHost(e.url) && !!e.first && typeof e.first === 'object' && typeof e.first.name === 'string' && e.first.name.trim() !== '' && e.first.name.length <= 2000
+   && okDate(e.first.startDate) && okDn(e.first.endDate) && (e.first.venue == null || (typeof e.first.venue === 'string' && e.first.venue.length <= 2000)) && okDate(e.first.at)
+   && okDn(e.last_seen) && okDn(e.gone_at) && (e.changes == null || (Array.isArray(e.changes) && e.changes.length <= 200));
+ export const okHistClaim = (c) => !!c && typeof c === 'object' && typeof c.name === 'string' && c.name.trim() !== '' && c.name.length <= 2000 && okDate(c.startDate) && okDn(c.endDate);
 -- 
 2.43.0
 

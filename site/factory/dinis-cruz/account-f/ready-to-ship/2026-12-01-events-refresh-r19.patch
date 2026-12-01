@@ -1,10 +1,10 @@
-From 0d35266ce04ac2a63b0c112439c0f6927e8f6523 Mon Sep 17 00:00:00 2001
+From bea726663d1aa5b7aaee26c3663291cebaca7781 Mon Sep 17 00:00:00 2001
 From: "cl-6.events@PrompTugal.dinis" <cl-6.events@promptugal.dinis>
-Date: Tue, 1 Dec 2026 06:40:34 +0000
+Date: Tue, 1 Dec 2026 06:41:44 +0000
 Subject: [PATCH] cl-6.events@PrompTugal.dinis: refresh to the 1 Dec build,
- Tavira and Teatro das Figuras off
+ Tavira and Teatro das Figuras off, provenance matches the page
 
-Sync of data.promptugal.news (events read 30 Nov 07:11 UTC; AgendaLX events carry title, date, place, organiser and link only in the feed). src/assets/render.mjs leaves out events whose link is on cm-tavira.pt or teatrodasfiguras.pt, in the build and in the browser, until cl-6.rights lifts R19.
+Sync of data.promptugal.news (events read 30 Nov 07:11 UTC). src/assets/render.mjs leaves out events whose link is on cm-tavira.pt or teatrodasfiguras.pt (build and browser). scripts/build.mjs names only the sources whose events are shown and adds 'Some agendas are held back until their reuse terms are confirmed.' (cl-6.rights, 1 Dec 2026).
 
 Agent: cl-6.events@PrompTugal.dinis
 Claude-Session: https://claude.ai/code/session_016CrbJNMHQRQmkvWGwFt7BL
@@ -81,8 +81,9 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
  data/api/sources/tfl-status.json              |    31 +
  data/api/sync.json                            |   494 +-
  data/sites/sites.json                         |     2 +-
+ scripts/build.mjs                             |    16 +-
  src/assets/render.mjs                         |     8 +-
- 72 files changed, 15865 insertions(+), 8022 deletions(-)
+ 73 files changed, 15878 insertions(+), 8025 deletions(-)
  create mode 100644 data/api/sources/carbon-intensity-london.json
  create mode 100644 data/api/sources/ea-thames-tide.json
  create mode 100644 data/api/sources/tfl-bikepoint.json
@@ -38900,6 +38901,47 @@ index 6541482..040ce50 100644
   "sites": [
    {
     "id": "news",
+diff --git a/scripts/build.mjs b/scripts/build.mjs
+index d181e33..b8727c5 100644
+--- a/scripts/build.mjs
++++ b/scripts/build.mjs
+@@ -231,7 +231,17 @@ const totalRead = placeIds.reduce((n, p) => n + stats[p].read, 0);
+ const totalFound = placeIds.reduce((n, p) => n + stats[p].found, 0);
+ const dataReadAt = index.read_at || sync.finished;
+ const discoveryAt = Object.values(feeds).map((f) => f.claims?.discovery?.asked_at).filter(Boolean).sort().pop();
+-const sourcesRead = (eventsPt.provenance?.sources || []).map((s) => `${s.what} (${s.host})`);
++// Provenance names only the sources whose events this site shows (cl-6.rights, 1 Dec 2026): Tavira's agenda and Teatro das Figuras are held back (R19).
++const OFF_SRC = /(^|\.)(teatrodasfiguras|cm-tavira)\.pt$/i;
++const HELD_BACK = 'Some agendas are held back until their reuse terms are confirmed.';
++const sourcesRead = (eventsPt.provenance?.sources || []).filter((s) => !OFF_SRC.test(String(s.host || '').replace(/^www\./, ''))).map((s) => `${s.what} (${s.host})`);
++// A place's source note, as the feed words it, unless it names a held-back source: then a note that names none of them.
++const sourceNoteOf = (p, read) => {
++  const n = String(read?.source_note || '');
++  if (!/teatrodasfiguras\.pt|cm-tavira\.pt/i.test(n)) return n;
++  const at = read?.source_read_at || read?.read_at || '';
++  return `Read ${at ? fmtStamp(at) : 'at a time not given'} by data.promptugal.news from the public agendas whose events this page lists (the feed: ${DATA}/api/v1/events-pt/latest.json).${p === 'lisboa' ? ' agendalx.pt sets Content-Signal search=yes, ai-train=no, use=reference: reference use only, name the source, link to the event, no AI training.' : ''} ${HELD_BACK}`;
++};
+ const fresh = `<p class="fresh">Events data read from data.promptugal.news ${esc(fmtStamp(dataReadAt))}${discoveryAt ? `; Perplexity last asked ${esc(fmtStamp(discoveryAt))}` : ''}. "Today" here is ${esc(fmtDay(today))}, Lisbon time, the day this page was built.</p>`;
+ const lisbonNote = (() => {
+   const g = (eventsPt.gaps || []).find((x) => x.host === 'www.agendalx.pt');
+@@ -258,7 +268,7 @@ function counts(p) {
+ <h1>What's on in the Algarve and Lisbon${beyondIds.length ? ', and beyond Portugal' : ''}</h1>
+ <p class="standfirst">${totalRead} events read from official agendas and ${totalFound} more found through Perplexity, across ${placeIds.length} places. Every event shows its date, place, venue and organiser where a source we may read gives them, the evidence for it, and its licence.</p>
+ ${fresh}
+-<p class="note">Two kinds of listing: <b>read</b> events come from a public agenda we may read (the agendas data.promptugal.news reads: ${esc(sourcesRead.join(' and ') || 'none yet')}), with the details it gives; events <b>found through Perplexity</b> show only their title, date, place and the links that point to them, because the sites those links lead to do not let us copy their details. <a href="/organisers/">Organisers: send us yours.</a></p>
++<p class="note">Two kinds of listing: <b>read</b> events come from a public agenda we may read (the agendas data.promptugal.news reads: ${esc(sourcesRead.join(' and ') || 'none yet')}. ${HELD_BACK}), with the details it gives; events <b>found through Perplexity</b> show only their title, date, place and the links that point to them, because the sites those links lead to do not let us copy their details. <a href="/organisers/">Organisers: send us yours.</a></p>
+ </section>
+ <section><h2>Places</h2><ul class="places">${placeRows}</ul>${lisbonNote ? `<p class="small">${lisbonNote}</p>` : ''}</section>
+ <section><h2>Starting in the next seven days</h2><p class="fresh" id="events-status">Built copy: data read ${esc(fmtStamp(dataReadAt))}. ${esc(licenceOf(["algarve", "lisboa", ...beyondIds].flatMap((q) => [feeds[q]?.read, feeds[q]?.claims])))} Your browser loads the live file when it can.</p><div id="events" data-places="${["algarve", "lisboa", ...beyondIds].join(",")}" data-window="7" data-show-place="1" data-read-at="${esc(dataReadAt || '')}" data-stale-after="${staleAfter}">${wk.count ? wk.html : '<p class="none">Nothing listed yet for the next seven days.</p>'}</div><p class="small">Long-running exhibitions and events already on are on each place's page, under "On now".</p></section>`,
+@@ -327,7 +337,7 @@ for (const p of [REGION, ...placeIds]) {
+ <h1>${esc(nm)}${p === REGION ? ': every place' : ''}</h1>
+ <p class="standfirst"><span data-count="read">${stats[p].read}</span> events read from official agendas${stats[p].found ? ` and <span data-count="found">${stats[p].found}</span> found through Perplexity` : ''}, on now or starting within about 60 days, by day.</p>
+ ${fresh}
+-${read?.source_note && stats[p].read ? `<details class="small"><summary>The sources and their terms</summary><p>${esc(read.source_note)}</p></details>` : ''}
++${read?.source_note && stats[p].read ? `<details class="small"><summary>The sources and their terms</summary><p>${esc(sourceNoteOf(p, read))}</p></details>` : ''}
+ <p class="fresh" id="events-status">Built copy: data read ${esc(fmtStamp(dataReadAt))}. ${esc(licenceOf([read, feeds[p]?.claims]))} Your browser loads the live file when it can.</p>
+ <div id="events" data-places="${p}" data-show-place="${p === REGION ? 1 : 0}" data-read-at="${esc(dataReadAt || '')}" data-stale-after="${staleAfter}">${L.count ? L.html : `<p class="none">${empty}</p>`}</div>
+ <p class="small">The data: ${apiLinks || 'none yet'}. ${p === REGION ? `The Algarve's Perplexity finds are gathered from each place's own file.` : ''} Licences: the records CC BY 4.0, each event under its source's terms as linked.</p>
 diff --git a/src/assets/render.mjs b/src/assets/render.mjs
 index c35e5d4..d54f773 100644
 --- a/src/assets/render.mjs

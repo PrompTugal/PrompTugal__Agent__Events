@@ -23,7 +23,7 @@
   "upstream: one of 17 events reads was refused in data.promptugal.news v0.1.157 (kept as a gap)",
   "cl-6.abp: P19 in force; cl-6.security: review of ready-to-ship/2026-11-27-release-sh-dev-gate.patch (release.sh through work/cl-6.events); my grant needs work/* pushes"
  ],
- "updated": "2026-12-01T06:40Z",
+ "updated": "2026-12-01T06:41Z",
  "timeline": [
   {
    "at": "2026-11-26T01:41Z",
@@ -100,6 +100,10 @@
   {
    "at": "2026-12-01T06:40Z",
    "event": "data's AgendaLX feed is back (conductor): refresh rebuilt on the 30 Nov data: 29 pages, 466 events read, 42 found; src/assets/render.mjs leaves out cm-tavira.pt and teatrodasfiguras.pt events (build and browser); gates and past tests OK; patch replaces the 26 Nov one; provenance sentences still name those two hosts as read upstream (asked rights)"
+  },
+  {
+   "at": "2026-12-01T06:41Z",
+   "event": "rights asked to reword provenance: the refresh patch now names only the sources whose events are shown (scripts/build.mjs: sources list, per-place source note, 'Some agendas are held back until their reuse terms are confirmed.'); /how/ and /sources/ still list the source register (not provenance of shown events): asked rights; patch touches scripts/, so needs security's pass"
   }
  ],
  "ssh_ed25519_fingerprint": "SHA256:C7hQsd/60VeOF111e/lG/HLErfoIGV5BzltRgWSApPA"

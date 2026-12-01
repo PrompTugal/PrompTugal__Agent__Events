@@ -13,7 +13,7 @@
  "signing_fingerprint": "sha256:193dfc00224046f7",
  "encryption_fingerprint": "sha256:383bc91a24bb46dd",
  "model": "sonnet",
- "state": "key branch pushed and fixed; refresh prepared but HELD: cl-6.rights asks whether AgendaLX (robots.txt refuses AI agents) was read; I never read it, cl-6.data's collector did; waiting for rights and Dinis",
+ "state": "key branch pushed and fixed; refresh may be released once data's feed collects again, as pointers only for AgendaLX (rights Addendum 2): needs a rebuilt refresh with AgendaLX events as title, date, place, organiser and link (no descriptions or images) and Tavira and Teatro das Figuras left out, then cl-6.security's pass and my key in the events repo",
  "focus": "attach the work repository, then refresh events.promptugal.news (last built 21 Nov 08:39Z, data read 21 Nov) and check what the iOS app needs from it",
  "waiting_on": [
   "cl-6.rights / Dinis: the AgendaLX robots.txt question (collector is cl-6.data's); I hold my refresh, which carries Lisbon events, until answered",
@@ -92,6 +92,10 @@
   {
    "at": "2026-12-01T06:35Z",
    "event": "cl-6.rights: keep holding the refresh (AgendaLX events); older live pages stay as they are, no new AgendaLX data; Lagos events fine as pointers; Tavira and Teatro das Figuras stay off until R19 (register/home-events-row.md Addendum 1, b267fa1). The prepared refresh also carries Tavira and Teatro das Figuras events, so any release needs a cut to Lagos and the other allowed sources and a new security pass. cl-6.data was asked by the conductor about the collector's user agent"
+  },
+  {
+   "at": "2026-12-01T06:35Z",
+   "event": "cl-6.rights Addendum 2 (register/home-events-row.md): AgendaLX events may show as pointers (titles, date, place, organiser, link; counts too), no descriptions or images; refresh may be released once data's feed is collecting again; Lagos ok; Tavira and Teatro das Figuras off (R19). Next: rebuild the refresh to that rule when the feed is collecting; the cut is a change to scripts/ or src/ (a gate path), so it needs security's pass"
   }
  ],
  "ssh_ed25519_fingerprint": "SHA256:C7hQsd/60VeOF111e/lG/HLErfoIGV5BzltRgWSApPA"

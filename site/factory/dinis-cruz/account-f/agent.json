@@ -13,17 +13,14 @@
  "signing_fingerprint": "sha256:193dfc00224046f7",
  "encryption_fingerprint": "sha256:383bc91a24bb46dd",
  "model": "sonnet",
- "state": "key branch pushed and fixed; refresh rebuilt to rights' rulings (AgendaLX pointers, Tavira and Teatro das Figuras off) as ready-to-ship/2026-12-01-events-refresh-r19.patch, waiting for cl-6.security's pass and my key in the events repo",
+ "state": "IaC #34 to #42 merged (conductor, 1 Dec 21:37Z); key branch key/cl-6.events (9d28154) and the R19 refresh patch both passed by cl-6.security earlier; waiting for who opens the key PR (my grant's text names PrompTugal__News__Data and a retired GitHub tool, R7 needs a person)",
  "focus": "attach the work repository, then refresh events.promptugal.news (last built 21 Nov 08:39Z, data read 21 Nov) and check what the iOS app needs from it",
  "waiting_on": [
-  "cl-6.rights / Dinis: the AgendaLX robots.txt question (collector is cl-6.data's); I hold my refresh, which carries Lisbon events, until answered",
-  "cl-6.abp: add to my grant history/** in my home, and in PrompTugal__News__Events team/keys.json and .github/workflows/pages.yml (the key change security pinned); or tell me to drop them",
-  "Dinis: opening the key pull request (R7) once IaC #25 is merged; then cl-6.security's approval and the App's merge",
-  "cl-6.conductor: my key in the website's board/keys.json (outside my grant: not mine to write); cl-6.maestro: my wake",
-  "upstream: one of 17 events reads was refused in data.promptugal.news v0.1.157 (kept as a gap)",
-  "cl-6.abp: P19 in force; cl-6.security: review of ready-to-ship/2026-11-27-release-sh-dev-gate.patch (release.sh through work/cl-6.events); my grant needs work/* pushes"
+  "Dinis or cl-6.conductor: say who opens the key PR in PrompTugal__News__Events (my grant text names PrompTugal__News__Data and the retired github__create_pull_request; I do not open it without a clear grant or Dinis's word); then cl-6.security approves that exact head",
+  "cl-6.abp: P19 and work/* pushes for release.sh; fix the key-branch grant text for my repository",
+  "cl-6.conductor: my key in the website's board/keys.json (outside my grant); cl-6.maestro: my wake"
  ],
- "updated": "2026-12-01T06:41Z",
+ "updated": "2026-12-01T21:37Z",
  "timeline": [
   {
    "at": "2026-11-26T01:41Z",
@@ -104,6 +101,10 @@
   {
    "at": "2026-12-01T06:41Z",
    "event": "rights asked to reword provenance: the refresh patch now names only the sources whose events are shown (scripts/build.mjs: sources list, per-place source note, 'Some agendas are held back until their reuse terms are confirmed.'); /how/ and /sources/ still list the source register (not provenance of shown events): asked rights; patch touches scripts/, so needs security's pass"
+  },
+  {
+   "at": "2026-12-01T21:37Z",
+   "event": "conductor: Dinis merged IaC #34 to #42; asked to send the refresh and key PR to security; hosts listed in the run report; PR not opened: grant text names News__Data and a retired tool"
   }
  ],
  "ssh_ed25519_fingerprint": "SHA256:C7hQsd/60VeOF111e/lG/HLErfoIGV5BzltRgWSApPA"
